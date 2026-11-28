@@ -329,16 +329,16 @@ export default function ProjectDetails() {
     },
     'lazyzone': {
       id: 'lazyzone',
-      glance: { problem: "Five AI tools that don't talk to each other, and no button says what an action costs.", did: "Led the design from first concept to launch: research, flows, a first version, a review of it (11 issues), a light and dark design system, desktop, tablet and mobile screens, and handoff.", outcome: "In my first version the five tools acted like five separate apps. Now they work as one, so a project gets made in one go. Every action shows its credit cost before you press it." },
+      glance: { problem: "Five AI tools that don't talk to each other, and no button says what an action costs.", did: "Led the design from first concept to launch: research, flows, a first version, a review of it (11 issues), a redesign, a token design system with a component library, and handoff.", outcome: "Live at lazyzonelabs.com. In my first version the tools acted like separate apps. In the live product a project runs script, voice, images and the editor as numbered steps, and writing your own script is free." },
       title: "LazyZoneLabs",
       type: "Product Design",
       category: "AI Creator Suite & Web App",
       role: "Lead Product Designer",
       heroImg: "/lazyzone-thumbnail.webp",
       liveLink: "https://www.lazyzonelabs.com/",
-      liveNote: "The product is live with scripting, text to speech, image and video generation, a video editor and clipping. Video Enhancement is marked as coming soon, so the live app will not match every screen here.",
+      liveNote: "The product is live with scripting, text to speech, image and video generation, a video editor and clipping. The three comparisons below end on the live app. Some gallery screens show design work that has not shipped yet, such as Video Enhancement, which is marked as coming soon.",
       sliceCount: 13,
-      overview: "LazyZoneLabs is an AI studio with five tools: AI Scripting, Text to Speech, Imagine, AI Clipping and Video Enhancement. I have designed it from the start as the only designer, and developers build it. This page shows where my first version started and where the product is headed: each tool works on its own and all five can share one project. The work covers research, flows, wireframes, a token design system, desktop, tablet and mobile screens, and a developer handoff.",
+      overview: "LazyZoneLabs is an AI studio with five tools: AI Scripting, Text to Speech, Imagine, AI Clipping and Video Enhancement. I have designed it from the start as the only designer, and developers build it. This page follows the product through three stages: my first version, the redesign that joined the tools into one project, and the product that is live today. The work covers research, flows, wireframes, a token design system, desktop, tablet and mobile screens, and a developer handoff.",
       problem: "In my first version every tool was its own page and nothing passed between them, so a script had to be copied into Text to Speech by hand. Credits sat in a corner and no button said what an action would cost. I reviewed that version against usability heuristics and WCAG 2.2 and logged 11 issues, 6 of them high severity, from 3 root causes.",
       deliverables: ["Heuristic & WCAG 2.2 Review of Version 1 · 11 Issues", "Personas, User Stories & Journey Map", "Sitemap & User Flows", "Wireframes", "Token Design System · Light & Dark", "Desktop, Tablet & Mobile Screens", "Clickable Prototype", "Developer Handoff & Accessibility Specs"],
       decisions: [
@@ -357,22 +357,22 @@ export default function ProjectDetails() {
       ],
       process: [
         {
-          title: "From ten pages to one project",
-          text: "My first version listed every AI feature as its own page beside socials and subscriptions, and the home screen was one link box. The current design opens on what you want to make: presets, a single tool, or a new project that holds one to five tools.",
-          before: "/lazyzone-process-1-before.webp", beforeLabel: "Where it started · first home",
-          after: "/lazyzone-process-1-after.webp", afterLabel: "Where it is headed · presets, single tools, recent work"
+          title: "Home: from a link box to a place to start",
+          text: "My first home screen was one link box above an empty list. The live home opens on what you can make, with one card per tool and your projects underneath, so you can start from a tool or pick up where you left off.",
+          before: "/lazyzone-process-1-before.webp", beforeLabel: "First version · home",
+          after: "/lazyzone-process-1-after.webp", afterLabel: "Live product · home"
         },
         {
-          title: "Writing first, AI when asked",
-          text: "An early version made people choose between writing, uploading and AI before they could start. Now the script opens as one editor that takes typing, pasting or a dropped file, and AI only runs when you press Draft with AI or Suggest.",
-          before: "/lazyzone-process-2-before.webp", beforeLabel: "Draft with AI · opt in, 2 credits",
-          after: "/lazyzone-process-2-after.webp", afterLabel: "Write it yourself · free default"
+          title: "One project, four steps",
+          text: "In the redesign the script became a plain editor where writing comes first and AI runs only when asked. The live product builds on that. A project runs Script, Voice, Images and Editor as numbered steps across the top, with a timeline underneath that fills in as you go. Writing or uploading your own script is free.",
+          before: "/lazyzone-process-2-before.webp", beforeLabel: "Redesign · script editor",
+          after: "/lazyzone-process-2-after.webp", afterLabel: "Live product · project with script and timeline"
         },
         {
-          title: "Captions you control",
-          text: "Video Enhancement gets a Captions switch and an editor. Type your own lines or let Auto-caption fill them for 1 credit. Every line keeps its own timing, stays editable and shows in a live preview with the spoken word highlighted.",
-          before: "/lazyzone-process-3-before.webp", beforeLabel: "Video Enhancement · captions on",
-          after: "/lazyzone-process-3-after.webp", afterLabel: "Caption editor · type my own"
+          title: "One library behind every screen",
+          text: "I drew the second version of the component library for the redesign. For the live product I rebuilt it from what shipped: colour, type, radius and spacing tokens named to match the code, and components such as the sidebar, top bar, buttons and tool cards that every screen uses.",
+          before: "/lazyzone-process-3-before.webp", beforeLabel: "Component library · version 2",
+          after: "/lazyzone-process-3-after.webp", afterLabel: "Component library · version 3, live product"
         }
       ],
       gallery: [

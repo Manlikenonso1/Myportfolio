@@ -30,7 +30,7 @@ export const allProjects = [
   },
   {
     id: 'lazyzone',
-    shot: '/shots/lazyzone.webp', kind: 'AI web app', year: '2026', status: 'Live', line: 'Five AI video tools designed to work as one project, with the credit cost shown on every button.',
+    shot: '/shots/lazyzone.webp', kind: 'AI web app', year: '2026', status: 'Live', line: 'Five AI video tools designed to work as one project, from the script to the finished video.',
     outcomes: ['5 AI tools in one project', 'Live at lazyzonelabs.com'],
     hook: 'An AI studio for YouTube creators that I designed from the first screen. You can see it at lazyzonelabs.com.',
     accent: '#E5484D',
