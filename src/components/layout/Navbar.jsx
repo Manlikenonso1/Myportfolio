@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -10,26 +10,18 @@ const LINKS = [
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const lastY = useRef(0);
   const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 30);
-      if (Math.abs(y - lastY.current) > 12) {
-        setHidden(y > lastY.current && y > 300);
-        lastY.current = y;
-      }
-    };
+    // The bar stays pinned; it only gains its frosted background once the page moves
+    const onScroll = () => setScrolled(window.scrollY > 30);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   // Close the mobile menu on navigation and with Escape
-  useEffect(() => { setMobileOpen(false); setHidden(false); }, [location.pathname]);
+  useEffect(() => { setMobileOpen(false); }, [location.pathname]);
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : '';
     if (!mobileOpen) return;
@@ -71,11 +63,9 @@ export default function Navbar() {
         )}
       </AnimatePresence>
 
-      <motion.nav
+      <nav
         aria-label="Main"
-        animate={{ y: hidden && !mobileOpen ? -90 : 0 }}
-        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-0 left-0 right-0 z-[200] transition-colors duration-300 ${scrolled || mobileOpen ? 'bg-[var(--t-bg)] border-b border-[var(--t-border)]' : 'bg-transparent border-b border-transparent'}`}
+        className={`fixed top-0 left-0 right-0 z-[200] transition-colors duration-300 ${mobileOpen ? 'bg-[var(--t-bg)] border-b border-[var(--t-border)]' : scrolled ? 'bg-[color-mix(in_srgb,var(--t-bg)_78%,transparent)] backdrop-blur-xl backdrop-saturate-150 border-b border-[var(--t-border)]' : 'bg-transparent border-b border-transparent'}`}
       >
         <div className="max-w-[1320px] mx-auto px-5 md:px-10 h-[60px] md:h-[68px] flex items-center justify-between gap-6">
           <Link to="/" className="inline-flex items-center gap-3 text-[15px] font-medium tracking-[-0.01em] text-[var(--t-fg)]">
@@ -112,7 +102,7 @@ export default function Navbar() {
             {mobileOpen ? 'Close' : 'Menu'}
           </button>
         </div>
-      </motion.nav>
+      </nav>
     </>
   );
 }
