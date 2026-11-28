@@ -4,7 +4,7 @@ import { FadeIn } from '../components/ui/FadeIn';
 import SEO from '../components/ui/SEO';
 
 const experience = [
-  { role: 'Lead Product Designer', place: 'LazyZoneLabs', dates: 'Feb 2026 to present', text: 'LazyZoneLabs is an AI studio for YouTube creators. I audited the app, redesigned it around projects so one video moves from script to voiceover, images and the editor, and built its design system in light and dark.' },
+  { role: 'Lead Product Designer', place: 'LazyZoneLabs', dates: 'Feb 2026 to present', text: 'LazyZoneLabs is an AI studio for YouTube creators. I designed the product from scratch around projects, so one video moves from script to voiceover, images and the editor, and built its design system in light and dark.' },
   { role: 'Freelance Product Designer', place: 'Self-employed', dates: 'Feb 2026 to present', text: 'Design work for small businesses alongside my main role. Two live sites so far: the Nikos Farm online shop and the Cook by Ugo ordering site.' },
   { role: 'Product Designer', place: 'Appsatile Ltd', dates: 'Mar 2023 to Feb 2026', text: 'Contract until Nov 2025, then part-time. End-to-end product design across a B2B workspace: owned Cabinet (file management), co-led Studio research, co-built the design system used by three squads and the 868-icon library, and cut handoff time by about 50%. Sole designer through the rebrand.', link: ['/projects/appsatile', 'See the design system'] },
   { role: 'Product Designer (Contract)', place: 'Talstrike', dates: 'Jul 2024 to Dec 2024', text: 'Took a 0 to 1 sports scouting platform from prototype to launch on iOS, Android and web. Designed the AI athlete search and role-based navigation for 4 account types, and set V2 priorities that led to an 85% increase in sign-ups.' },
