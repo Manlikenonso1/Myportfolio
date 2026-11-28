@@ -34,7 +34,7 @@ export default function Home() {
       <div className="max-w-[1320px] mx-auto px-5 md:px-10">
         {/* INTRO: one statement, then the facts as a single row */}
         <section className="pt-36 md:pt-52 pb-12 md:pb-16">
-          <h1 className="m-0 font-['Bricolage_Grotesque'] font-medium text-[clamp(38px,6.4vw,96px)] leading-[1] tracking-[-0.032em] text-[var(--t-fg)] max-w-[1180px]">
+          <h1 className="m-0 font-['Bricolage_Grotesque'] font-semibold text-[clamp(36px,5.4vw,80px)] leading-[1.05] tracking-[-0.035em] text-[var(--t-fg)] max-w-[1180px]">
             Product designer for software that has a lot going on.
           </h1>
 

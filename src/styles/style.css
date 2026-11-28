@@ -15,6 +15,8 @@
     --faint: #6d6d6d;
     --border: #333333;
     --max: 1140px;
+    /* The device's own interface typeface first: San Francisco on Apple devices */
+    --font-system: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', 'Geist', 'Segoe UI', Roboto, Arial, sans-serif;
     --px: 150px;
   }
 
@@ -31,21 +33,22 @@
   }
 
   ::selection {
-    color: #0E1230;
-    background: var(--t-accent, #C26026);
+    color: #FFFFFF;
+    background: var(--t-accent, #3A3A3C);
   }
 
   body {
     background-color: var(--t-bg, var(--bg));
     color: var(--t-fg, var(--white));
-    font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-system);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-family: var(--font-system);
+    letter-spacing: -0.022em;
   }
 
   /* ── Global interactive baseline ── */
@@ -139,4 +142,10 @@
   50% {
     transform: translateY(-8px);
   }
+}
+
+/* One typeface across the site: components that ask for a named display or text face get the system one */
+[class*="font-['Geist']"],
+[class*="font-['Bricolage_Grotesque']"] {
+  font-family: var(--font-system) !important;
 }

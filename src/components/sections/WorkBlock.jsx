@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 export default function WorkBlock({ project: p, index, wide = false, eager = false }) {
   return (
     <Link to={`/projects/${p.id}`} className="group block text-inherit no-underline">
-      <div className={`overflow-hidden rounded-[6px] bg-[var(--bg2)] ${wide ? 'aspect-[16/10] md:aspect-[16/8]' : 'aspect-[16/10]'}`}>
+      <div className={`overflow-hidden rounded-[22px] bg-[var(--bg2)] ${wide ? 'aspect-[16/10] md:aspect-[16/8]' : 'aspect-[16/10]'}`}>
         <img
           src={p.shot || p.image}
           alt={`${p.title}: ${p.kind}`}
@@ -56,7 +56,7 @@ export function WorkIndex({ projects }) {
       <div
         ref={preview}
         aria-hidden="true"
-        className={`hidden md:block fixed top-0 left-0 z-[150] w-[320px] aspect-[4/3] overflow-hidden rounded-[6px] pointer-events-none shadow-[0_24px_60px_rgba(0,0,0,0.6)] transition-opacity duration-200 ${active ? 'opacity-100' : 'opacity-0'}`}
+        className={`hidden md:block fixed top-0 left-0 z-[150] w-[320px] aspect-[4/3] overflow-hidden rounded-[16px] pointer-events-none shadow-[0_18px_50px_rgba(0,0,0,0.22)] transition-opacity duration-200 ${active ? 'opacity-100' : 'opacity-0'}`}
       >
         {active && <img src={active.image} alt="" className="block w-full h-full object-cover" />}
       </div>

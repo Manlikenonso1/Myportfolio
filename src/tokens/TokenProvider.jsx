@@ -7,6 +7,7 @@ import { RotateCcw, Sun, Moon, X } from 'lucide-react';
    the dock changes them, and the whole site follows.
 ------------------------------------------------------------------- */
 export const ACCENTS = [
+  { id: 'graphite', label: 'Graphite', primitive: 'grey.700',   hex: '#3A3A3C' },
   { id: 'volt',    label: 'Volt',    primitive: 'volt.300',    hex: '#CFE88A' },
   { id: 'amber',   label: 'Amber',   primitive: 'amber.600',   hex: '#C26026' },
   { id: 'forest',  label: 'Forest',  primitive: 'forest.700',  hex: '#1F6B4F' },
@@ -30,11 +31,12 @@ export const THEMES = {
     legacy: { '--bg': '#141312', '--bg2': '#1C1B19', '--bg3': '#262522', '--card': '#1C1B19', '--white': '#F7F5F0', '--muted': '#969188', '--faint': '#6E6962', '--border': 'rgba(247,245,240,0.12)', '--tan': '#D5CFC3', '--green': '#81FFBD', '--color-white': '#F7F5F0', '--color-black': '#141312' },
   },
   light: {
-    bg: '#111110', surface: '#1A1A18', fg: '#ECEAE4', muted: '#B3B0A8', faint: '#85827A', border: 'rgba(236,234,228,0.14)',
-    legacy: { '--bg': '#111110', '--bg2': '#1A1A18', '--bg3': '#242422', '--card': '#1A1A18', '--white': '#ECEAE4', '--muted': '#B3B0A8', '--faint': '#85827A', '--border': 'rgba(236,234,228,0.14)', '--tan': '#B3B0A8', '--green': '#CFE88A', '--color-white': '#ECEAE4', '--color-black': '#111110' },
+    // Neutral greys on a soft grey page: calm, bright and quiet
+    bg: '#F5F5F7', surface: '#FFFFFF', fg: '#1D1D1F', muted: '#55555A', faint: '#6E6E73', border: 'rgba(0,0,0,0.10)',
+    legacy: { '--bg': '#F5F5F7', '--bg2': '#EBEBEF', '--bg3': '#DFDFE4', '--card': '#FFFFFF', '--white': '#1D1D1F', '--muted': '#55555A', '--faint': '#6E6E73', '--border': 'rgba(0,0,0,0.10)', '--tan': '#55555A', '--green': '#2E9E5B', '--color-white': '#1D1D1F', '--color-black': '#F5F5F7' },
   },
 };
-export const DEFAULTS = { accent: 'volt', radius: 'soft', density: 'comfortable', theme: 'light' };
+export const DEFAULTS = { accent: 'graphite', radius: 'soft', density: 'comfortable', theme: 'light' };
 
 const TokenContext = createContext(null);
 export const useTokens = () => useContext(TokenContext);
@@ -72,7 +74,7 @@ export function TokenProvider({ children }) {
     const root = document.documentElement;
     Object.entries(vars).forEach(([k, v]) => root.style.setProperty(k, v));
     root.dataset.theme = tk.theme;
-    root.style.colorScheme = 'dark';
+    root.style.colorScheme = tk.theme === 'dark' ? 'dark' : 'light';
   }, [value, tk.theme]);
 
   return <TokenContext.Provider value={value}>{children}</TokenContext.Provider>;
