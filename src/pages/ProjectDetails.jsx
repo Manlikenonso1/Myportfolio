@@ -329,7 +329,7 @@ export default function ProjectDetails() {
     },
     'lazyzone': {
       id: 'lazyzone',
-      glance: { problem: "Five AI tools that don't talk to each other, and no button says what an action costs.", did: "Designed the product from scratch: research, flows, a first version, a review of it (11 issues), a light and dark design system, desktop, tablet and mobile screens, and handoff.", outcome: "In my first version the five tools acted like five separate apps. Now they work as one, so a project gets made in one go. Every action shows its credit cost before you press it." },
+      glance: { problem: "Five AI tools that don't talk to each other, and no button says what an action costs.", did: "Led the design from first concept to launch: research, flows, a first version, a review of it (11 issues), a light and dark design system, desktop, tablet and mobile screens, and handoff.", outcome: "In my first version the five tools acted like five separate apps. Now they work as one, so a project gets made in one go. Every action shows its credit cost before you press it." },
       title: "LazyZoneLabs",
       type: "Product Design",
       category: "AI Creator Suite & Web App",
