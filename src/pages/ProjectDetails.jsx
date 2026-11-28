@@ -329,60 +329,59 @@ export default function ProjectDetails() {
     },
     'lazyzone': {
       id: 'lazyzone',
-      glance: { problem: "Five AI tools that don't talk to each other, and no button says what an action costs.", did: "Led the design from first concept to launch: research, flows, a first version, a review of it (11 issues), a redesign, a token design system with a component library, and handoff.", outcome: "Live at lazyzonelabs.com. In my first version the tools acted like separate apps. In the live product a project runs script, voice, images and the editor as numbered steps, and writing your own script is free." },
+      glance: { problem: "Making one video meant five separate AI tools and copying the work from one to the next, with no clear view of what would use credits.", did: "Led the design from first concept to launch as the only designer: research, flows, wireframes, every screen, a token design system and the developer handoff.", outcome: "Live at lazyzonelabs.com. A project runs the script, voice, images and editor as numbered steps, writing your own script is free, and the credit balance is always in view." },
       title: "LazyZoneLabs",
       type: "Product Design",
       category: "AI Creator Suite & Web App",
       role: "Lead Product Designer",
       heroImg: "/lazyzone-thumbnail.webp",
       liveLink: "https://www.lazyzonelabs.com/",
-      liveNote: "The product is live with scripting, text to speech, image and video generation, a video editor and clipping. The three comparisons below end on the live app, and Video Enhancement is coming next.",
-      sliceCount: 13,
-      overview: "LazyZoneLabs is an AI studio with five tools: AI Scripting, Text to Speech, Imagine, AI Clipping and Video Enhancement. I have designed it from the start as the only designer, and developers build it. This page follows the product through three stages: my first version, the redesign that joined the tools into one project, and the product that is live today. The work covers research, flows, wireframes, a token design system, desktop, tablet and mobile screens, and a developer handoff.",
-      problem: "In my first version every tool was its own page and nothing passed between them, so a script had to be copied into Text to Speech by hand. Credits sat in a corner and no button said what an action would cost. I reviewed that version against usability heuristics and WCAG 2.2 and logged 11 issues, 6 of them high severity, from 3 root causes.",
-      deliverables: ["Heuristic & WCAG 2.2 Review of Version 1 · 11 Issues", "Personas, User Stories & Journey Map", "Sitemap & User Flows", "Wireframes", "Token Design System · Light & Dark", "Desktop, Tablet & Mobile Screens", "Clickable Prototype", "Developer Handoff & Accessibility Specs"],
+      liveNote: "Every screen on this page comes from the live product. Scripting, text to speech, image and video generation, the video editor and clipping are all live, and Video Enhancement is coming next.",
+      sliceCount: 12,
+      overview: "LazyZoneLabs is an AI studio for YouTube creators. It writes scripts, makes voiceovers, generates images and video, and cuts long videos into clips. I led the design from first concept to launch as the only designer, and developers build it. My work covers the research, the flows, the wireframes, every screen, the design system and the developer handoff.",
+      problem: "A creator making one video usually moves between a script tool, a voice tool, an image tool and an editor, and copies the work across by hand each time. AI tools also charge per action, and it is easy to spend credits without meaning to. I wanted one place where a video moves from step to step by itself, and where it is always clear what is free and what uses credits.",
+      deliverables: ["User Research & Journey Map", "Sitemap & User Flows", "Wireframes", "Project Workspace & Five Tool Screens", "Token Design System · Dark & Light", "Component Library with Every State", "Developer Handoff & Accessibility Specs"],
       decisions: [
         {
-          pillar: "01. One project, one tool or all five",
-          rationale: "A project holds the tools you pick, in sidebar order. Every tool has the same Input box at the top, filled by the tool before it or by your own file, so a tool can work alone or as part of a chain. Moving on is always a button you press, never automatic."
+          pillar: "01. One project, numbered steps",
+          rationale: "A project holds the tools a video needs in order: AI Scripting, Text to Speech, Imagine and the Editor. The steps sit across the top, so you always know where you are, and you can jump to any of them. Each tool also works alone from the sidebar when you only need one."
         },
         {
-          pillar: "02. Your work first, AI when asked",
-          rationale: "The script opens as an editor: type, paste or drop a file into the same box, free. AI is a button, not a mode. Suggest rewrites one section for 1 credit and Draft with AI writes the whole script for 2. Captions work the same way: type your own, or Auto-caption for 1 credit."
+          pillar: "02. Your own work is free",
+          rationale: "The script opens as a plain editor split into sections such as hook, main point and call to action. You can type, upload a script or start from a YouTube link. Drafting with AI sits in its own panel at the side, so it is something you ask for and never something that happens to you."
         },
         {
-          pillar: "03. Every cost on the button",
-          rationale: "Every action that spends credits shows its price on the button and the balance left after it. Red is kept for the one action that moves the project forward. If the balance is too low, a top-up sheet states the shortfall and nothing is lost."
+          pillar: "03. Credits always in view",
+          rationale: "The balance is in the top bar and the sidebar on every screen, with a way to top up beside it. The AI panel is marked as using credits, and a line under it says that writing or uploading your own script is free."
         }
       ],
+      processLabel: "Walkthrough",
+      processTitle: "How the product works",
       process: [
         {
-          title: "Home: from a link box to a place to start",
-          text: "My first home screen was one link box above an empty list. The live home opens on what you can make, with one card per tool and your projects underneath, so you can start from a tool or pick up where you left off.",
-          before: "/lazyzone-process-1-before.webp", beforeLabel: "First version · home",
-          after: "/lazyzone-process-1-after.webp", afterLabel: "Live product · home"
+          title: "A project is four numbered steps",
+          text: "The script is the first step. It is split into sections you can reorder, and each one shows how long it will take to say. A timeline under the script fills in as you add the voice and the visuals, so the whole video is in view from the first line.",
+          before: "/lazyzone-process-1-before.webp", beforeLabel: "Steps across the top, script sections below",
+          after: "/lazyzone-process-1-after.webp", afterLabel: "The timeline builds from the script"
         },
         {
-          title: "One project, four steps",
-          text: "In the redesign the script became a plain editor where writing comes first and AI runs only when asked. The live product builds on that. A project runs Script, Voice, Images and Editor as numbered steps across the top, with a timeline underneath that fills in as you go. Writing or uploading your own script is free.",
-          before: "/lazyzone-process-2-before.webp", beforeLabel: "Redesign · script editor",
-          after: "/lazyzone-process-2-after.webp", afterLabel: "Live product · project with script and timeline"
+          title: "AI when you ask for it",
+          text: "Drafting with AI lives in a side panel with a tone and a format to choose, and the panel says it uses credits. Home shows the balance beside the greeting with a button to get more, so the cost is never a surprise.",
+          before: "/lazyzone-process-2-before.webp", beforeLabel: "Draft with AI panel, marked as using credits",
+          after: "/lazyzone-process-2-after.webp", afterLabel: "Home, with the credit balance in view"
         },
         {
-          title: "One library behind every screen",
-          text: "I drew the second version of the component library for the redesign. For the live product I rebuilt it from what shipped: colour, type, radius and spacing tokens named to match the code, and components such as the sidebar, top bar, buttons and tool cards that every screen uses.",
-          before: "/lazyzone-process-3-before.webp", beforeLabel: "Component library · version 2",
-          after: "/lazyzone-process-3-after.webp", afterLabel: "Component library · version 3, live product"
+          title: "One design system behind every screen",
+          text: "Every colour, type size, radius and space is a token with a dark and a light value, named to match the CSS variable the developers use. Each component is drawn in every state, including hover, keyboard focus and disabled, with notes on when to use it.",
+          before: "/lazyzone-process-3-before.webp", beforeLabel: "Colour tokens with dark and light values",
+          after: "/lazyzone-process-3-after.webp", afterLabel: "Button, four variants in every state"
         }
       ],
       gallery: [
-        { title: "The product in one screen", from: 1, to: 1, caption: "Five tools, one project, and every cost on the button." },
-        { title: "The problem and the reframe", from: 2, to: 3, caption: "What my review of the first version found, and the decision to keep the five tools and connect them." },
-        { title: "The rules and the system", from: 4, to: 5, caption: "Three rules I designed against, and how a project holds one tool or all five." },
-        { title: "The five tools", from: 6, to: 8, caption: "Every tool shares one layout. Writing comes first and AI runs only when asked, including for captions." },
-        { title: "States, mobile and tablet", from: 9, to: 10, caption: "Where every click leads, and how the same flow works on a phone and a tablet." },
-        { title: "Handoff and accessibility", from: 11, to: 11, caption: "Colour variables, contrast, keyboard focus and an annotated screen for developers." },
-        { title: "What I would want to know next", from: 12, to: 13, caption: "The questions I would check next, and what I learned." }
+        { title: "A project, start to finish", from: 1, to: 1, caption: "The project workspace. Steps across the top, the script in the middle, AI drafting at the side and the timeline underneath." },
+        { title: "Home and projects", from: 2, to: 3, caption: "Home starts from what you want to make, with one card per tool. Projects lists every video you have started." },
+        { title: "The five tools", from: 4, to: 8, caption: "AI Scripting, Text to Speech, Image and Video, the Video editor and AI Clipping. Each one works alone and shares the same sidebar, top bar and layout." },
+        { title: "The design system", from: 9, to: 12, caption: "Colour and type tokens in dark and light, then the components with their states, properties and usage notes." }
       ],
       reviews: [
         { name: "Stangly Sunday", role: "Founder, LazyZoneLabs", avatar: "/lazyzonelab-logo.png", text: "Finding a designer who genuinely understands product strategy and real user needs is rare. Chinonso combines great aesthetics with practical thinking. Highly recommended." }

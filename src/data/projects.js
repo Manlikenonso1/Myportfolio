@@ -37,7 +37,7 @@ export const allProjects = [
     featured: true,
     title: 'LazyZoneLabs',
     categoryLabel: 'AI Creator Suite & Web App',
-    description: 'Five AI tools in one project. Use one on its own or chain them, with every cost on the button.',
+    description: 'Five AI tools in one project. Use one on its own or run them as steps, with the credit balance always in view.',
     categories: ['all', 'saas', 'ai'],
     tags: ['Product Design', 'AI Interface', 'Design System'],
     image: '/lazyzone-thumbnail.webp'
