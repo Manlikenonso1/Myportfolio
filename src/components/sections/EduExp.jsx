@@ -2,7 +2,7 @@ import { FadeIn } from '../ui/FadeIn';
 
 export default function EduExp() {
   const experience = [
-    { title: "Lead Product Designer", subtitle: "LazyZoneLabs · Feb 2026 to present", desc: "An AI studio for YouTube creators. I designed the product from scratch and built its design system in light and dark." },
+    { title: "Lead Product Designer (Contract)", subtitle: "LazyZoneLabs · Feb 2026 to present", desc: "An AI studio for YouTube creators. I designed the product from scratch and built its design system in light and dark." },
     { title: "Freelance Product Designer", subtitle: "Self-employed · Feb 2026 to present", desc: "Design work for small businesses alongside my main role: the Nikos Farm online shop and the Cook by Ugo ordering site." },
     { title: "Product Designer", subtitle: "Appsatile Ltd · Mar 2023 to Feb 2026", desc: "End-to-end product design across a B2B workspace: owned Cabinet (file management), co-led Studio research, and co-built the design system and icon library." },
     { title: "Product Designer (Contract)", subtitle: "Talstrike · Jul 2024 to Dec 2024", desc: "Took a 0 to 1 sports scouting platform from prototype to launch on iOS, Android and web, including the AI athlete search, which led to an 85% increase in sign-ups." },

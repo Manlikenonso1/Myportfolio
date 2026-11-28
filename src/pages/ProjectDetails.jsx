@@ -329,18 +329,18 @@ export default function ProjectDetails() {
     },
     'lazyzone': {
       id: 'lazyzone',
-      glance: { problem: "Five AI tools that don't talk to each other, and no button says what an action costs.", did: "Audit (11 issues), research, flows, a light and dark design system, desktop, tablet and mobile screens, and handoff.", outcome: "The five tools used to act like five separate apps. Now they work as one, so a project gets made in one go. Every action shows its credit cost before you press it." },
+      glance: { problem: "Five AI tools that don't talk to each other, and no button says what an action costs.", did: "Designed the product from scratch: research, flows, a first version, a review of it (11 issues), a light and dark design system, desktop, tablet and mobile screens, and handoff.", outcome: "In my first version the five tools acted like five separate apps. Now they work as one, so a project gets made in one go. Every action shows its credit cost before you press it." },
       title: "LazyZoneLabs",
       type: "Product Design",
       category: "AI Creator Suite & Web App",
       role: "Lead Product Designer",
       heroImg: "/lazyzone-thumbnail.webp",
       liveLink: "https://www.lazyzonelabs.com/",
-      liveNote: "The redesign is live. The site has kept changing since, so it may not match these screens exactly.",
+      liveNote: "The product is live. It keeps changing, so it may not match these screens exactly.",
       sliceCount: 13,
-      overview: "LazyZoneLabs is an AI studio with five tools: AI Scripting, Text to Speech, Imagine, AI Clipping and Video Enhancement. I audited the app as it was, then redesigned it end to end so each tool works on its own and all five can share one project: research, flows, wireframes, a token design system, desktop, tablet and mobile screens, and a developer handoff.",
-      problem: "Before the redesign every tool was its own page and nothing passed between them, so a script had to be copied into Text to Speech by hand. Credits sat in a corner and no button said what an action would cost. A heuristic and WCAG 2.2 audit logged 11 issues, 6 of them high severity, from 3 root causes.",
-      deliverables: ["Heuristic & WCAG 2.2 Audit · 11 Issues", "Personas, User Stories & Journey Map", "Sitemap & User Flows", "Wireframes", "Token Design System · Light & Dark", "Desktop, Tablet & Mobile Screens", "Clickable Prototype", "Developer Handoff & Accessibility Specs"],
+      overview: "LazyZoneLabs is an AI studio with five tools: AI Scripting, Text to Speech, Imagine, AI Clipping and Video Enhancement. I have designed it from the start as the only designer, and developers build it. This page shows where my first version started and where the product is headed: each tool works on its own and all five can share one project. The work covers research, flows, wireframes, a token design system, desktop, tablet and mobile screens, and a developer handoff.",
+      problem: "In my first version every tool was its own page and nothing passed between them, so a script had to be copied into Text to Speech by hand. Credits sat in a corner and no button said what an action would cost. I reviewed that version against usability heuristics and WCAG 2.2 and logged 11 issues, 6 of them high severity, from 3 root causes.",
+      deliverables: ["Heuristic & WCAG 2.2 Review of Version 1 · 11 Issues", "Personas, User Stories & Journey Map", "Sitemap & User Flows", "Wireframes", "Token Design System · Light & Dark", "Desktop, Tablet & Mobile Screens", "Clickable Prototype", "Developer Handoff & Accessibility Specs"],
       decisions: [
         {
           pillar: "01. One project, one tool or all five",
@@ -358,9 +358,9 @@ export default function ProjectDetails() {
       process: [
         {
           title: "From ten pages to one project",
-          text: "The original app listed every AI feature as its own page beside socials and subscriptions, and the home screen was one link box. The redesign opens on what you want to make: presets, a single tool, or a new project that holds one to five tools.",
-          before: "/lazyzone-process-1-before.webp", beforeLabel: "Before · original home",
-          after: "/lazyzone-process-1-after.webp", afterLabel: "After · presets, single tools, recent work"
+          text: "My first version listed every AI feature as its own page beside socials and subscriptions, and the home screen was one link box. The current design opens on what you want to make: presets, a single tool, or a new project that holds one to five tools.",
+          before: "/lazyzone-process-1-before.webp", beforeLabel: "Where it started · first home",
+          after: "/lazyzone-process-1-after.webp", afterLabel: "Where it is headed · presets, single tools, recent work"
         },
         {
           title: "Writing first, AI when asked",
@@ -376,8 +376,8 @@ export default function ProjectDetails() {
         }
       ],
       gallery: [
-        { title: "The redesign in one screen", from: 1, to: 1, caption: "Five tools, one project, and every cost on the button." },
-        { title: "The problem and the reframe", from: 2, to: 3, caption: "What the audit of the original app found, and the decision to keep the five tools and connect them." },
+        { title: "The product in one screen", from: 1, to: 1, caption: "Five tools, one project, and every cost on the button." },
+        { title: "The problem and the reframe", from: 2, to: 3, caption: "What my review of the first version found, and the decision to keep the five tools and connect them." },
         { title: "The rules and the system", from: 4, to: 5, caption: "Three rules I designed against, and how a project holds one tool or all five." },
         { title: "The five tools", from: 6, to: 8, caption: "Every tool shares one layout. Writing comes first and AI runs only when asked, including for captions." },
         { title: "States, mobile and tablet", from: 9, to: 10, caption: "Where every click leads, and how the same flow works on a phone and a tablet." },
