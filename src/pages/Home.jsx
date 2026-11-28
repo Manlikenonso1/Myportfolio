@@ -44,7 +44,7 @@ export default function Home() {
             </p>
             <div>
               <p className="m-0 text-[var(--t-faint)]">Now</p>
-              <p className="m-0 flex items-center gap-2"><span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[var(--t-accent)]" />Freelance, open to full-time roles</p>
+              <p className="m-0 flex items-center gap-2"><span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[var(--t-accent)]" />Lead Product Designer at LazyZoneLabs, open to new roles</p>
             </div>
             <div>
               <p className="m-0 text-[var(--t-faint)]">Based</p>

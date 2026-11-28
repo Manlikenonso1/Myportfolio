@@ -333,7 +333,7 @@ export default function ProjectDetails() {
       title: "LazyZoneLabs",
       type: "Product Design",
       category: "AI Creator Suite & Web App",
-      role: "Product Designer (solo)",
+      role: "Lead Product Designer",
       heroImg: "/lazyzone-thumbnail.webp",
       liveLink: "https://www.lazyzonelabs.com/",
       liveNote: "The redesign is live. The site has kept changing since, so it may not match these screens exactly.",
