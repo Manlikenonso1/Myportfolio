@@ -336,7 +336,7 @@ export default function ProjectDetails() {
       role: "Lead Product Designer",
       heroImg: "/lazyzone-thumbnail.webp",
       liveLink: "https://www.lazyzonelabs.com/",
-      liveNote: "The product is live with scripting, text to speech, image and video generation, a video editor and clipping. The three comparisons below end on the live app. Some gallery screens show design work that has not shipped yet, such as Video Enhancement, which is marked as coming soon.",
+      liveNote: "The product is live with scripting, text to speech, image and video generation, a video editor and clipping. The three comparisons below end on the live app, and Video Enhancement is coming next.",
       sliceCount: 13,
       overview: "LazyZoneLabs is an AI studio with five tools: AI Scripting, Text to Speech, Imagine, AI Clipping and Video Enhancement. I have designed it from the start as the only designer, and developers build it. This page follows the product through three stages: my first version, the redesign that joined the tools into one project, and the product that is live today. The work covers research, flows, wireframes, a token design system, desktop, tablet and mobile screens, and a developer handoff.",
       problem: "In my first version every tool was its own page and nothing passed between them, so a script had to be copied into Text to Speech by hand. Credits sat in a corner and no button said what an action would cost. I reviewed that version against usability heuristics and WCAG 2.2 and logged 11 issues, 6 of them high severity, from 3 root causes.",
