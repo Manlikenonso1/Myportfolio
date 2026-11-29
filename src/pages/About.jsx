@@ -54,7 +54,7 @@ export default function About() {
     <div className="w-full bg-[var(--t-bg)] text-[var(--t-fg)] transition-colors duration-300">
       <SEO
         title="About · Chinonso Ezeigbo"
-        description="Chinonso Ezeigbo is a product designer with an MSc in Cyber Security from Aston University, building design systems and security-minded products."
+        description="Chinonso Ezeigbo is a product designer in Newcastle upon Tyne, designing useful digital products and design systems from research through delivery."
       />
 
       <div className="max-w-[920px] mx-auto px-6">

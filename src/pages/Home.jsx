@@ -29,7 +29,7 @@ export default function Home() {
     <div className="w-full bg-[var(--t-bg)] text-[var(--t-fg)]">
       <SEO
         title="Chinonso Ezeigbo · Product Designer"
-        description="Portfolio of Chinonso Ezeigbo: Product designer in Newcastle upon Tyne specialising in B2B SaaS, AI products, design systems and accessible digital products."
+        description="Portfolio of Chinonso Ezeigbo, a product designer in Newcastle upon Tyne creating clear, useful digital products across web and mobile, from research through design and delivery."
       />
 
       <div className="max-w-[1320px] mx-auto px-5 md:px-10">
@@ -37,13 +37,13 @@ export default function Home() {
           <div aria-hidden="true" className="pointer-events-none absolute -right-24 top-24 h-72 w-72 rounded-full bg-[var(--t-accent)] opacity-[0.06] blur-3xl md:h-[28rem] md:w-[28rem]" />
           <div className="relative max-w-[1020px]">
             <p className="m-0 mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] font-medium uppercase tracking-[0.12em] text-[var(--t-muted)]">
-              <span>Product design</span><span aria-hidden="true" className="text-[var(--t-faint)]">/</span><span>B2B SaaS, AI & security UX</span>
+              <span>Product design</span><span aria-hidden="true" className="text-[var(--t-faint)]">/</span><span>Digital products</span>
             </p>
             <h1 className="m-0 max-w-[1000px] font-['Bricolage_Grotesque'] font-semibold text-[clamp(42px,7.2vw,92px)] leading-[0.99] tracking-[-0.055em] text-[var(--t-fg)]">
-              I make complex products clear, usable and trustworthy.
+              I make complex digital products clear and easy to use.
             </h1>
             <p className="mt-6 md:mt-8 mb-0 max-w-[650px] text-[18px] md:text-[21px] leading-[1.55] text-[var(--t-muted)]">
-              I'm Chinonso Ezeigbo, a product designer working across B2B SaaS, AI and security-minded experiences. My background in computer science and cyber security helps me connect complex systems to everyday user needs.
+              I'm Chinonso Ezeigbo. I work across the product journey, from understanding people and shaping ideas to designing and handing off responsive experiences. My computer science and cyber security background helps me make technically complex products easier to understand and use.
             </p>
             <div className="mt-8 md:mt-10 flex flex-wrap items-center gap-3">
               <a href="#work" className={`${action} bg-[var(--t-fg)] text-[var(--t-bg)] hover:opacity-85`}>
