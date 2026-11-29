@@ -12,7 +12,7 @@ const experience = [
   { role: 'User Experience Designer', place: 'Cloudnet IQ Labs', dates: 'Nov 2020 to Mar 2022', text: 'Information architecture, personas, sitemaps, user interviews and usability audits for web products, with design QA alongside engineers.' },
 ];
 const education = [
-  { role: 'MSc in Cyber Security', place: 'Aston University, Birmingham', text: 'Digital system security, threat modelling, authentication flows, and building secure systems people can actually use.', link: ['/projects/keel', 'See it applied in Keel'] },
+  { role: 'MSc in Cyber Security', place: 'Aston University, Birmingham', dates: 'Completed Oct 2026', text: 'Digital system security, threat modelling, authentication flows, and building secure systems people can actually use.', link: ['/projects/keel', 'See it applied in Keel'] },
   { role: 'BSc in Computer Science (2:1)', place: 'Adeleke University, Nigeria', text: 'Software engineering, computational logic, web development and human-computer interaction.' },
 ];
 const strengths = [
@@ -60,26 +60,31 @@ export default function About() {
       <div className="max-w-[920px] mx-auto px-6">
 
         {/* INTRO */}
-        <section className="pt-36 md:pt-44 pb-16 md:pb-20">
+        <section className="pt-32 md:pt-44 pb-16 md:pb-20">
           <FadeIn className="grid grid-cols-1 md:grid-cols-[1fr_220px] gap-10 md:gap-14 items-start">
             <div>
-              <h1 className="font-['Geist'] text-[30px] md:text-[40px] font-medium tracking-[-0.03em] leading-[1.1] text-[var(--t-fg)] m-0 mb-6">
+              <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[var(--t-faint)] m-0 mb-4">About me</p>
+              <h1 className="font-['Bricolage_Grotesque'] text-[clamp(38px,5vw,62px)] font-semibold tracking-[-0.05em] leading-[1.02] text-[var(--t-fg)] m-0 mb-6">
                 A product designer with a security degree.
               </h1>
               <div className="max-w-[600px] flex flex-col gap-4 text-[17px] md:text-[18px] leading-[1.65] text-[var(--t-muted)]">
-                <p className="m-0">I'm Chinonso Ezeigbo. I love clean, polished interfaces, and I care just as much about data clarity, user privacy and software people can actually trust.</p>
-                <p className="m-0">In 5+ years I've designed B2B SaaS products, AI-powered features, <Link to="/projects/appsatile" className={inlineLink}>design systems</Link> and mobile apps, working closely with founders and developers to turn complex product ideas into simple, reliable screens.</p>
+                <p className="m-0">I'm Chinonso Ezeigbo. I design the parts of software that get complicated: dense workflows, AI-assisted decisions and security-sensitive journeys.</p>
+                <p className="m-0">Over 5+ years I've worked across B2B SaaS, mobile products and <Link to="/projects/appsatile" className={inlineLink}>design systems</Link>, partnering with product and engineering teams to make complex services easier to understand and use.</p>
                 <p className="m-0">I'm based in Newcastle upon Tyne and open to roles across the UK: remote, hybrid or on-site.</p>
+              </div>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <Link to="/projects" className="inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--t-fg)] px-5 text-[14px] font-medium text-[var(--t-bg)] hover:opacity-85">Explore my work <ArrowUpRight size={15} className="ml-2" /></Link>
+                <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--t-border)] px-5 text-[14px] font-medium text-[var(--t-fg)] hover:border-[var(--t-fg)]">View CV</a>
               </div>
             </div>
             <img src="/profile.jpg" alt="Chinonso Ezeigbo" className="order-first md:order-last w-[140px] h-[140px] md:w-full md:h-auto md:aspect-[4/5] object-cover object-[center_20%] border border-[var(--t-border)] bg-[var(--t-surface)] transition-[border-radius] duration-300" style={{ borderRadius: 'var(--t-radius-lg)' }} />
           </FadeIn>
 
-          <FadeIn className="grid grid-cols-3 gap-5 mt-12 pt-8 border-t border-[var(--t-border)]">
+          <FadeIn className="grid grid-cols-1 sm:grid-cols-3 gap-5 mt-12 pt-8 border-t border-[var(--t-border)]">
             {[['5+', 'years designing products'], ['3', 'years in-house on one B2B product'], ['MSc', 'Cyber Security, Aston University']].map(([v, l]) => (
               <div key={l}>
                 <div className="font-['Geist'] text-[32px] md:text-[44px] font-medium tracking-[-0.03em] leading-none text-[var(--t-fg)] mb-2">{v}</div>
-                <div className="text-[14px] md:text-[15px] leading-[1.45] text-[var(--t-muted)]">{l}</div>
+                <div className="text-[14px] md:text-[15px] leading-[1.45] text-[var(--t-muted)]">{v === 'MSc' ? 'Cyber Security · completed 2026' : l}</div>
               </div>
             ))}
           </FadeIn>

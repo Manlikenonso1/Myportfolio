@@ -1,27 +1,34 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 
 /* One piece of selected work: the interface first, then a single quiet line of facts. */
 export default function WorkBlock({ project: p, index, wide = false, eager = false }) {
+  const statusDot = p.concept ? 'bg-amber-300' : ['Live', 'Shipped'].includes(p.status) ? 'bg-emerald-300' : 'bg-zinc-300';
   return (
-    <Link to={`/projects/${p.id}`} className="group block text-inherit no-underline">
-      <div className={`overflow-hidden rounded-[22px] bg-[var(--bg2)] ${wide ? 'aspect-[16/10] md:aspect-[16/8]' : 'aspect-[16/10]'}`}>
+    <Link to={`/projects/${p.id}`} aria-label={`View ${p.title} case study`} className="group block rounded-[22px] text-inherit no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--t-accent)]">
+      <div className="relative overflow-hidden rounded-[22px] bg-[var(--t-surface)] ring-1 ring-[var(--t-border)] ring-inset">
         <img
           src={p.shot || p.image}
           alt={`${p.title}: ${p.kind}`}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
-          className="block w-full h-full object-cover object-top transition-transform duration-[600ms] ease-out group-hover:scale-[1.015]"
+          className={`block w-full ${wide ? 'aspect-[16/10] md:aspect-[16/8]' : 'aspect-[16/10]'} object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]`}
         />
+        <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/20 bg-black/55 px-3 py-1.5 text-[12px] font-medium text-white shadow-sm backdrop-blur-md">
+          <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${statusDot}`} />
+          {p.status || (p.concept ? 'Concept' : 'Selected work')}
+        </span>
+        <span aria-hidden="true" className="absolute right-4 top-4 flex h-10 w-10 translate-y-1 items-center justify-center rounded-full bg-white text-black opacity-0 shadow-md transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+          <ArrowUpRight size={18} />
+        </span>
       </div>
-      <div className={`mt-4 grid gap-x-8 gap-y-1.5 ${wide ? 'grid-cols-1 md:grid-cols-[1fr_1.4fr_auto]' : 'grid-cols-1'} items-baseline`}>
-        <h3 className="m-0 text-[18px] md:text-[20px] font-medium tracking-[-0.015em] text-[var(--t-fg)]">
-          <span className="tabular-nums text-[var(--t-faint)] font-normal mr-3">{String(index).padStart(2, '0')}</span>
-          <span className="underline-offset-4 decoration-1 group-hover:underline">{p.title}</span>
-        </h3>
-        <p className="m-0 text-[15.5px] leading-[1.5] text-[var(--t-muted)] max-w-[560px]">{p.line || p.hook}</p>
-        <p className="m-0 text-[14px] text-[var(--t-faint)] whitespace-nowrap">{[p.kind, p.year, p.status].filter(Boolean).join(' · ')}</p>
+      <div className="mt-4 flex items-baseline justify-between gap-4">
+        <h3 className="m-0 text-[19px] md:text-[22px] font-medium tracking-[-0.025em] text-[var(--t-fg)] underline-offset-4 decoration-1 group-hover:underline">{p.title}</h3>
+        <span className="shrink-0 text-[13px] text-[var(--t-faint)]">{String(index).padStart(2, '0')}</span>
       </div>
+      <p className="mt-1.5 mb-0 max-w-[620px] text-[15px] md:text-[16px] leading-[1.55] text-[var(--t-muted)]">{p.line || p.hook}</p>
+      <p className="mt-2 mb-0 text-[13px] text-[var(--t-faint)]">{[p.kind, p.year].filter(Boolean).join(' · ')}</p>
     </Link>
   );
 }

@@ -6,6 +6,7 @@ const LINKS = [
   { to: '/', label: 'Home', end: true },
   { to: '/projects', label: 'Projects' },
   { to: '/about', label: 'About' },
+  { to: '/services', label: 'Services' },
 ];
 
 export default function Navbar() {
@@ -47,13 +48,13 @@ export default function Navbar() {
             <nav aria-label="Mobile" className="flex flex-col">
               {[...LINKS, { to: '/contact', label: 'Contact' }].map((l, i) => (
                 <motion.div key={l.to} initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 + i * 0.06 }}>
-                  <Link to={l.to} className="flex items-baseline justify-between py-4 border-b border-[var(--t-border)]">
-                    <span className="text-[30px] font-normal tracking-[-0.03em] text-[var(--t-fg)]">{l.label}</span>
+                  <Link to={l.to} aria-current={isActive(l) ? 'page' : undefined} className="group flex min-h-[68px] items-baseline justify-between py-4 border-b border-[var(--t-border)]">
+                    <span className={`text-[30px] font-normal tracking-[-0.03em] transition-colors ${isActive(l) ? 'text-[var(--t-fg)]' : 'text-[var(--t-muted)] group-hover:text-[var(--t-fg)]'}`}>{l.label}</span>
                     <span className="text-[14px] text-[var(--t-faint)]">0{i + 1}</span>
                   </Link>
                 </motion.div>
               ))}
-              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="flex items-baseline justify-between py-4 border-b border-[var(--t-border)]">
+              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="flex min-h-[68px] items-baseline justify-between py-4 border-b border-[var(--t-border)]">
                 <span className="text-[30px] font-normal tracking-[-0.03em] text-[var(--t-fg)]">Resume</span>
                 <span className="text-[14px] text-[var(--t-faint)]">PDF</span>
               </a>
@@ -84,7 +85,7 @@ export default function Navbar() {
                 </NavLink>
               </li>
             ))}
-            <li>
+            <li className="ml-2 border-l border-[var(--t-border)] pl-5">
               <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="text-[var(--t-muted)] hover:text-[var(--t-fg)] transition-colors">CV</a>
             </li>
             <li>
@@ -97,7 +98,8 @@ export default function Navbar() {
             onClick={() => setMobileOpen((o) => !o)}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
-            className="md:hidden text-[15px] text-[var(--t-fg)] py-2 pl-4"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            className="md:hidden min-h-11 min-w-14 rounded-full border border-[var(--t-border)] px-4 text-[14px] font-medium text-[var(--t-fg)] hover:bg-[var(--t-surface)]"
           >
             {mobileOpen ? 'Close' : 'Menu'}
           </button>

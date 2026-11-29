@@ -22,6 +22,7 @@ export default function Footer() {
             <ul className="m-0 p-0 list-none flex flex-col gap-2">
               <li><Link to="/projects" className={quiet}>Projects</Link></li>
               <li><Link to="/about" className={quiet}>About</Link></li>
+              <li><Link to="/services" className={quiet}>Services</Link></li>
               <li><Link to="/contact" className={quiet}>Contact</Link></li>
             </ul>
             <ul className="m-0 p-0 list-none flex flex-col gap-2">

@@ -1,5 +1,5 @@
 import { useParams, Link } from 'react-router-dom';
-import { FadeIn, FadeInStagger, FadeInStaggerItem } from '../components/ui/FadeIn';
+import { FadeIn } from '../components/ui/FadeIn';
 import SEO from '../components/ui/SEO';
 
 const serviceData = {
@@ -158,112 +158,97 @@ const serviceData = {
 export default function ServiceDetails() {
   const { id } = useParams();
   const activeService = serviceData[id] || serviceData['ux-strategy'];
+  const relatedServices = [
+    { slug: 'ux-strategy', title: 'Product design' },
+    { slug: 'design-systems', title: 'Design systems' },
+    { slug: 'interactive-motion', title: 'Prototyping & motion' },
+    { slug: 'user-research', title: 'Research & audits' },
+    { slug: 'developer-handoff', title: 'Handoff & accessibility' },
+  ];
 
   return (
-    <div className="w-full relative pb-32">
-      <SEO 
-        title={`${activeService.title} · Chinonso Ezeigbo`} 
-        description={activeService.headline} 
+    <div className="w-full bg-[var(--t-bg)] text-[var(--t-fg)]">
+      <SEO
+        title={`${activeService.title} · Chinonso Ezeigbo`}
+        description={activeService.headline}
       />
-      
-      {/* 1. HEADER */}
-      <section className="relative pt-48 pb-20 px-6 border-b border-white/5 bg-[var(--bg)]">
-        <div className="max-w-[1000px] mx-auto relative z-10 text-center">
+
+      <div className="max-w-[1320px] mx-auto px-5 md:px-10">
+        <section className="pt-32 sm:pt-40 md:pt-48 pb-12 md:pb-16">
           <FadeIn>
-            <div className="flex items-center justify-center gap-4 text-[14px] font-medium text-[var(--muted)] mb-8">
-              <Link to="/services" className="hover:text-white transition-colors">Services</Link>
-              <div className="w-1 h-1 rounded-full bg-white/20"></div>
-              <span className="text-white">{activeService.title}</span>
+            <div className="flex items-center gap-3 text-[13px] text-[var(--t-faint)] mb-8">
+              <Link to="/services" className="underline-offset-4 hover:text-[var(--t-fg)] hover:underline">Capabilities</Link>
+              <span aria-hidden="true">/</span>
+              <span>{activeService.eyebrow}</span>
             </div>
-            <h1 className="font-['Geist'] text-[clamp(40px,5vw,64px)] font-medium leading-[1.2] tracking-tight text-white mb-8">
-              {activeService.headline}
-            </h1>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* 2. OVERVIEW */}
-      <section className="px-6 py-20 lg:py-32">
-        <div className="max-w-[1000px] mx-auto">
-          <FadeIn className="grid grid-cols-1 md:grid-cols-[1fr_2fr] gap-12 lg:gap-24 mb-32">
-            <h2 className="font-['Geist'] text-[24px] lg:text-[32px] font-medium text-white">The Method</h2>
-            <div className="flex flex-col gap-8 text-[18px] lg:text-[20px] text-white/60 leading-[1.7] font-light">
-              <p>{activeService.overview}</p>
-              <p>{activeService.description}</p>
-            </div>
-          </FadeIn>
-
-          <FadeIn className="w-full aspect-video rounded-2xl overflow-hidden bg-[var(--card)] p-2 border border-white/10 relative mb-32">
-             <img src={activeService.image} className="w-full h-full object-cover rounded-2xl opacity-90 transition-opacity duration-500" alt="Process Blueprint" />
-          </FadeIn>
-
-          <div className="text-[12px] font-bold tracking-[0.2em] uppercase text-white/50 mb-12 text-center">
-            Detailed Workflow Phases
-          </div>
-
-          <FadeInStagger className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-32">
-            {activeService.phases.map((phase, idx) => (
-              <FadeInStaggerItem key={idx} className="bg-[var(--card)] p-8 rounded-2xl border border-white/10 flex flex-col justify-between group hover:border-[var(--blue)]/30 hover:bg-white/5 transition-all duration-300">
-                <div>
-                  <div className="w-12 h-12 rounded-lg bg-[var(--blue)]/15 border border-[var(--blue)]/30 flex items-center justify-center mb-6">
-                     <span className="font-['Geist'] text-[16px] font-semibold text-[var(--blue)]">{phase.num}</span>
-                  </div>
-                  <h3 className="font-['Geist'] text-[24px] font-medium mb-4 text-white group-hover:text-[var(--blue)] transition-colors">{phase.title}</h3>
-                  <p className="text-white/50 leading-[1.6] font-light">{phase.desc}</p>
-                </div>
-              </FadeInStaggerItem>
-            ))}
-          </FadeInStagger>
-
-          {/* Other Services Switcher */}
-          <FadeIn className="mb-24">
-            <div className="text-[12px] font-bold tracking-[0.2em] uppercase text-white/40 mb-6 text-center">Explore Other Capabilities</div>
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              {[
-                { slug: 'ux-strategy', title: 'Interface Design' },
-                { slug: 'design-systems', title: 'Design Systems' },
-                { slug: 'interactive-motion', title: 'Motion & Prototyping' },
-                { slug: 'user-research', title: 'User Research & Audits' },
-                { slug: 'developer-handoff', title: 'Developer Handoff' }
-              ].map(s => (
-                <Link
-                  key={s.slug}
-                  to={`/services/${s.slug}`}
-                  className={`px-5 py-2.5 rounded-full text-[14px] font-medium border transition-all ${
-                    id === s.slug
-                      ? 'border-white bg-white text-black'
-                      : 'border-white/10 bg-white/5 text-white/70 hover:border-white/30 hover:text-white'
-                  }`}
-                >
-                  {s.title}
-                </Link>
-              ))}
-            </div>
-          </FadeIn>
-
-          {/* Dynamic Footer CTA */}
-          <FadeIn className="p-8 md:p-16 rounded-2xl bg-[var(--card)] border border-white/10 text-center relative overflow-hidden">
-            <div className="relative z-10 max-w-[600px] mx-auto flex flex-col items-center">
-              <h3 className="font-['Geist'] text-[32px] md:text-[44px] font-medium text-white mb-6 leading-tight">
-                Ready to work together?
-              </h3>
-              <p className="text-[16px] md:text-[18px] text-white/50 leading-[1.6] mb-10 font-light">
-                Tell me about your product, your goals, or what challenges you're facing. I'd love to help you build something great.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center">
-                <Link to="/contact" className="px-8 py-4 rounded-lg bg-white text-black font-semibold text-[15px] transition-transform duration-300">
-                  Get in touch
-                </Link>
-                <Link to="/services" className="px-8 py-4 rounded-lg bg-transparent text-white font-semibold text-[15px] border border-white/20 hover:bg-white/5 transition-colors duration-300">
-                  Back to Services
-                </Link>
+            <div className="grid grid-cols-1 md:grid-cols-[1.1fr_0.9fr] gap-8 md:gap-14 items-center">
+              <div>
+                <p className="m-0 mb-4 text-[13px] font-medium uppercase tracking-[0.12em] text-[var(--t-faint)]">Product design capability</p>
+                <h1 className="m-0 font-['Bricolage_Grotesque'] text-[clamp(38px,5.5vw,68px)] font-semibold leading-[1] tracking-[-0.05em]">{activeService.title}</h1>
+                <p className="mt-6 mb-0 max-w-[640px] text-[18px] md:text-[21px] leading-[1.55] text-[var(--t-muted)]">{activeService.headline}</p>
+              </div>
+              <div className="overflow-hidden rounded-[20px] bg-[var(--t-surface)] ring-1 ring-inset ring-[var(--t-border)]">
+                <img src={activeService.image} alt={`${activeService.title} example`} className="block aspect-[4/3] w-full object-cover" />
               </div>
             </div>
           </FadeIn>
+        </section>
 
-        </div>
-      </section>
+        <section className="border-t border-[var(--t-border)] py-12 md:py-16">
+          <FadeIn className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-6 md:gap-12">
+            <div>
+              <p className="m-0 mb-2 text-[13px] uppercase tracking-[0.1em] text-[var(--t-faint)]">The approach</p>
+              <h2 className="m-0 font-['Bricolage_Grotesque'] text-[28px] md:text-[34px] font-medium tracking-[-0.04em]">From question to build.</h2>
+            </div>
+            <div className="max-w-[760px] space-y-5 text-[16px] md:text-[18px] leading-[1.7] text-[var(--t-muted)]">
+              <p className="m-0">{activeService.overview}</p>
+              <p className="m-0">{activeService.description}</p>
+            </div>
+          </FadeIn>
 
+          <div className="mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-8">
+            {activeService.phases.map((phase) => (
+              <FadeIn key={phase.num} className="border-t border-[var(--t-border)] pt-5">
+                <p className="m-0 mb-4 text-[13px] tabular-nums text-[var(--t-faint)]">{phase.num} / 04</p>
+                <h3 className="m-0 font-['Bricolage_Grotesque'] text-[22px] md:text-[26px] font-medium tracking-[-0.03em]">{phase.title}</h3>
+                <p className="mt-3 mb-0 max-w-[540px] text-[15px] md:text-[16px] leading-[1.65] text-[var(--t-muted)]">{phase.desc}</p>
+              </FadeIn>
+            ))}
+          </div>
+        </section>
+
+        <section className="border-t border-[var(--t-border)] py-12 md:py-16">
+          <p className="m-0 mb-5 text-[13px] font-medium uppercase tracking-[0.1em] text-[var(--t-faint)]">More capabilities</p>
+          <div className="flex flex-wrap gap-2.5">
+            {relatedServices.map((service) => (
+              <Link
+                key={service.slug}
+                to={`/services/${service.slug}`}
+                aria-current={id === service.slug ? 'page' : undefined}
+                className={`inline-flex min-h-10 items-center rounded-full border px-4 text-[13px] no-underline transition-colors ${id === service.slug ? 'border-[var(--t-fg)] bg-[var(--t-fg)] text-[var(--t-bg)]' : 'border-[var(--t-border)] text-[var(--t-muted)] hover:border-[var(--t-fg)] hover:text-[var(--t-fg)]'}`}
+              >
+                {service.title}
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="py-16 md:py-24">
+          <FadeIn className="rounded-[22px] border border-[var(--t-border)] bg-[var(--t-surface)] p-7 sm:p-10 md:p-14">
+            <p className="m-0 mb-3 text-[13px] font-medium uppercase tracking-[0.1em] text-[var(--t-faint)]">Make it concrete</p>
+            <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-[700px]">
+                <h2 className="m-0 font-['Bricolage_Grotesque'] text-[clamp(30px,4.2vw,52px)] font-medium leading-[1.05] tracking-[-0.045em]">See what this looks like in practice.</h2>
+                <p className="mt-4 mb-0 text-[16px] md:text-[18px] leading-[1.6] text-[var(--t-muted)]">Browse the case studies, or get in touch to talk through the problem you’re working on.</p>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                <Link to="/projects" className="inline-flex min-h-12 items-center justify-center rounded-full border border-[var(--t-border)] px-5 text-[14px] font-medium text-[var(--t-fg)] hover:border-[var(--t-fg)]">View projects</Link>
+                <Link to="/contact" className="inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--t-fg)] px-5 text-[14px] font-medium text-[var(--t-bg)] hover:opacity-85">Get in touch</Link>
+              </div>
+            </div>
+          </FadeIn>
+        </section>
+      </div>
     </div>
   );
 }

@@ -1,148 +1,110 @@
+import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { FadeIn, FadeInStagger, FadeInStaggerItem } from '../components/ui/FadeIn';
+import { FadeIn } from '../components/ui/FadeIn';
 import SEO from '../components/ui/SEO';
+
+const services = [
+  {
+    title: 'Product strategy & interface design',
+    description: 'Map complex workflows and shape clear screens, states and navigation around what people need to do.',
+    image: '/service_ui_ux.png',
+    alt: 'Product interface design examples',
+    link: '/services/ux-strategy',
+    linkLabel: 'How I approach product design',
+  },
+  {
+    title: 'Design systems',
+    description: 'Build tokens, components and guidance that help design and engineering teams work from the same source.',
+    image: '/service_design_system.png',
+    alt: 'Design system components and foundations',
+    link: '/services/design-systems',
+    linkLabel: 'How I build design systems',
+  },
+  {
+    title: 'Prototyping & motion',
+    description: 'Make important journeys tangible with realistic interactions, transitions and useful loading, empty and error states.',
+    image: '/service_interactive_motion.png',
+    alt: 'Interactive prototype and motion design examples',
+    link: '/services/interactive-motion',
+    linkLabel: 'How I prototype interactions',
+  },
+  {
+    title: 'Research & usability audits',
+    description: 'Find friction through interviews, heuristic reviews and accessibility checks, then turn findings into a clear priority list.',
+    image: '/service_user_research.jpg',
+    alt: 'User research and usability review',
+    link: '/services/user-research',
+    linkLabel: 'How I investigate user needs',
+  },
+  {
+    title: 'Developer handoff & accessibility',
+    description: 'Document responsive behavior, component states and accessible interactions in terms a product team can build.',
+    image: '/service_dev_handoff.jpg',
+    alt: 'Design handoff and accessibility specifications',
+    link: '/services/developer-handoff',
+    linkLabel: 'How I prepare designs for build',
+  },
+];
+
+const textLink = 'inline-flex min-h-11 items-center gap-2 text-[14px] font-medium text-[var(--t-fg)] underline underline-offset-4 decoration-[var(--t-border)] hover:decoration-[var(--t-accent)]';
 
 export default function Services() {
   return (
-    <div className="w-full relative pb-32">
-      <SEO 
-        title="Services · Chinonso Ezeigbo" 
-        description="End-to-end product design services: interface design, Figma design systems, interactive prototypes, user research, and dev handoff." 
+    <div className="w-full bg-[var(--t-bg)] text-[var(--t-fg)]">
+      <SEO
+        title="Services · Chinonso Ezeigbo"
+        description="Product design across B2B SaaS, design systems, AI products, research, prototyping and accessible developer handoff."
       />
-      
-      {/* 1. HERO - SERVICES */}
-      <section className="bg-[var(--bg)] relative overflow-hidden flex flex-col items-center gap-5 pt-[160px] pb-[120px] px-[var(--px)]">
-        <div className="absolute inset-0 bg-[var(--bg3)] opacity-45 pointer-events-none"></div>
-        <div className="max-w-[1200px] mx-auto relative z-10 text-center">
+
+      <div className="max-w-[1320px] mx-auto px-5 md:px-10">
+        <section className="pt-32 sm:pt-40 md:pt-48 pb-14 md:pb-20">
           <FadeIn>
-            <div className="text-[12px] font-bold tracking-[0.2em] uppercase text-white/50 mb-4">Services</div>
-            <h1 className="font-['Geist'] font-light text-[40px] md:text-[56px] leading-[1.2] text-[var(--white)] mx-auto mb-8 max-w-[1000px] tracking-tight">
-              Thoughtful design that helps your product grow.
+            <p className="m-0 mb-5 text-[13px] font-medium uppercase tracking-[0.12em] text-[var(--t-faint)]">How I can help</p>
+            <h1 className="m-0 max-w-[920px] font-['Bricolage_Grotesque'] text-[clamp(40px,6.2vw,78px)] font-semibold leading-[1] tracking-[-0.05em] text-[var(--t-fg)]">
+              Product design for software with a lot going on.
             </h1>
-            <p className="text-[18px] text-white/50 leading-[1.8] max-w-[640px] mx-auto font-light">
-              I help product teams turn complex ideas into clean, user-friendly experiences, from user research and wireframes to complete design systems.
-            </p>
-          </FadeIn>
-        </div>
-      </section>
-
-      {/* 2. GLOW BOARDS */}
-      <section className="px-6 py-20">
-        <div className="max-w-[1200px] mx-auto flex flex-col gap-8">
-          
-          <FadeIn direction="up">
-            <div className="group relative p-[1px] rounded-[10px] bg-[var(--card)] border border-[var(--border)] overflow-hidden">
-              <div className="bg-[var(--card)] rounded-[10px] p-8 md:p-12 h-full relative z-10 flex flex-col md:flex-row items-center gap-10 md:gap-20">
-                <div className="flex-1">
-                  <div className="text-[14px] font-medium text-white/40 mb-4">01</div>
-                  <h3 className="font-['Geist'] text-[32px] md:text-[40px] font-medium text-white mb-6">Product Strategy & Interface Design</h3>
-                  <p className="text-[18px] text-white/50 leading-[1.7] mb-10 font-light">
-                    I turn complicated workflows into clean, straightforward interfaces. By mapping out how users move through your app and testing key flows early, I build layouts that help people get things done without getting confused.
-                  </p>
-                  <Link to="/services/ux-strategy" className="inline-flex items-center gap-3 px-6 py-3 rounded-lg border border-white/20 text-white font-medium text-[14px] hover:bg-white hover:text-black transition-all">
-                    Explore process
-                  </Link>
-                </div>
-                <div className="w-full md:w-[400px] aspect-square rounded-2xl overflow-hidden relative border border-white/10">
-                   <img src="/service_ui_ux.png" alt="UX Strategy and Logic" className="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" />
-                </div>
-              </div>
+            <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+              <p className="m-0 max-w-[660px] text-[17px] md:text-[20px] leading-[1.6] text-[var(--t-muted)]">
+                I work across the product journey: understanding the problem, shaping the experience, and helping teams build it clearly.
+              </p>
+              <Link to="/contact" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-[var(--t-fg)] px-5 text-[14px] font-medium text-[var(--t-bg)] transition-opacity hover:opacity-85">
+                Discuss a project <ArrowUpRight size={16} />
+              </Link>
             </div>
           </FadeIn>
+        </section>
 
-          <FadeIn direction="up">
-            <div className="group relative p-[1px] rounded-[10px] bg-[var(--card)] border border-[var(--border)] overflow-hidden">
-              <div className="bg-[var(--card)] rounded-[10px] p-8 md:p-12 h-full relative z-10 flex flex-col md:flex-row-reverse items-center gap-10 md:gap-20">
-                <div className="flex-1">
-                  <div className="text-[14px] font-medium text-white/40 mb-4">02</div>
-                  <h3 className="font-['Geist'] text-[32px] md:text-[40px] font-medium text-white mb-6">Design Systems & Brand Standards</h3>
-                  <p className="text-[18px] text-white/50 leading-[1.7] mb-10 font-light">
-                    Inconsistent designs slow your engineering team down. I create organized Figma component libraries with clear colours, fonts, and responsive components, giving your team a reliable blueprint that saves hours of development time.
-                  </p>
-                  <Link to="/services/design-systems" className="inline-flex items-center gap-3 px-6 py-3 rounded-lg border border-white/20 text-white font-medium text-[14px] hover:bg-white hover:text-black transition-all">
-                    Explore process
-                  </Link>
+        <section aria-label="Product design capabilities" className="border-t border-[var(--t-border)]">
+          {services.map((service, i) => (
+            <FadeIn key={service.title}>
+              <article className="grid grid-cols-1 items-center gap-7 border-b border-[var(--t-border)] py-8 md:grid-cols-[minmax(0,1fr)_minmax(280px,0.8fr)] md:gap-12 md:py-12 lg:py-14">
+                <div className={i % 2 ? 'md:order-2' : ''}>
+                  <p className="m-0 mb-4 text-[13px] tabular-nums text-[var(--t-faint)]">0{i + 1} / 05</p>
+                  <h2 className="m-0 max-w-[650px] font-['Bricolage_Grotesque'] text-[clamp(26px,3.1vw,40px)] font-medium leading-[1.08] tracking-[-0.04em] text-[var(--t-fg)]">{service.title}</h2>
+                  <p className="mt-4 mb-3 max-w-[600px] text-[16px] md:text-[18px] leading-[1.65] text-[var(--t-muted)]">{service.description}</p>
+                  <Link to={service.link} className={textLink}>{service.linkLabel} <ArrowUpRight size={15} /></Link>
                 </div>
-                <div className="w-full md:w-[400px] aspect-square rounded-2xl overflow-hidden relative border border-white/10">
-                   <img src="/service_design_system.png" alt="Design Systems" className="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" />
+                <div className={`overflow-hidden rounded-[18px] bg-[var(--t-surface)] ring-1 ring-inset ring-[var(--t-border)] ${i % 2 ? 'md:order-1' : ''}`}>
+                  <img src={service.image} alt={service.alt} loading="lazy" decoding="async" className="block aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-[1.02]" />
                 </div>
-              </div>
+              </article>
+            </FadeIn>
+          ))}
+        </section>
+
+        <section className="py-20 md:py-28">
+          <FadeIn className="flex flex-col gap-6 border-t border-[var(--t-border)] pt-8 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="m-0 mb-3 text-[13px] font-medium uppercase tracking-[0.12em] text-[var(--t-faint)]">Start with the work</p>
+              <h2 className="m-0 max-w-[700px] font-['Bricolage_Grotesque'] text-[clamp(32px,4.5vw,56px)] font-medium leading-[1.05] tracking-[-0.045em]">See how these capabilities come together.</h2>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link to="/projects" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--t-border)] px-5 text-[14px] font-medium text-[var(--t-fg)] hover:border-[var(--t-fg)]">View projects <ArrowUpRight size={15} /></Link>
+              <Link to="/contact" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[var(--t-fg)] px-5 text-[14px] font-medium text-[var(--t-bg)] hover:opacity-85">Get in touch <ArrowUpRight size={15} /></Link>
             </div>
           </FadeIn>
-
-          <FadeIn direction="up">
-            <div className="group relative p-[1px] rounded-[10px] bg-[var(--card)] border border-[var(--border)] overflow-hidden">
-              <div className="bg-[var(--card)] rounded-[10px] p-8 md:p-12 h-full relative z-10 flex flex-col md:flex-row items-center gap-10 md:gap-20">
-                <div className="flex-1">
-                  <div className="text-[14px] font-medium text-white/40 mb-4">03</div>
-                  <h3 className="font-['Geist'] text-[32px] md:text-[40px] font-medium text-white mb-6">Interactive Prototyping & Motion</h3>
-                  <p className="text-[18px] text-white/50 leading-[1.7] mb-10 font-light">
-                    Static mockups don't show how an app actually feels to use. I design smooth transitions and realistic, clickable prototypes so your team can test the actual flow and get everyone aligned before building.
-                  </p>
-                  <Link to="/services/interactive-motion" className="inline-flex items-center gap-3 px-6 py-3 rounded-lg border border-white/20 text-white font-medium text-[14px] hover:bg-white hover:text-black transition-all">
-                    Explore process
-                  </Link>
-                </div>
-                <div className="w-full md:w-[400px] aspect-square rounded-2xl overflow-hidden relative border border-white/10">
-                   <img src="/service_interactive_motion.png" alt="Interactive Prototyping and Motion" className="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" />
-                </div>
-              </div>
-            </div>
-          </FadeIn>
-
-          <FadeIn direction="up">
-            <div className="group relative p-[1px] rounded-[10px] bg-[var(--card)] border border-[var(--border)] overflow-hidden">
-              <div className="bg-[var(--card)] rounded-[10px] p-8 md:p-12 h-full relative z-10 flex flex-col md:flex-row-reverse items-center gap-10 md:gap-20">
-                <div className="flex-1">
-                  <div className="text-[14px] font-medium text-white/40 mb-4">04</div>
-                  <h3 className="font-['Geist'] text-[32px] md:text-[40px] font-medium text-white mb-6">User Research & Usability Audits</h3>
-                  <p className="text-[18px] text-white/50 leading-[1.7] mb-10 font-light">
-                    Good design starts with knowing what's actually broken. I conduct user interviews, heuristic evaluations, and usability audits to pinpoint friction in your flows so every design decision is grounded in real evidence, not guesswork.
-                  </p>
-                  <div className="flex flex-wrap items-center gap-4">
-                    <Link to="/services/user-research" className="inline-flex items-center gap-3 px-6 py-3 rounded-lg border border-white/20 text-white font-medium text-[14px] hover:bg-white hover:text-black transition-all">
-                      Explore process
-                    </Link>
-                    <Link to="/contact" className="inline-flex items-center gap-2 text-[14px] text-white/50 hover:text-white transition-colors">
-                      Request an audit &rarr;
-                    </Link>
-                  </div>
-                </div>
-                <div className="w-full md:w-[400px] aspect-square rounded-2xl overflow-hidden relative border border-white/10">
-                   <img src="/service_user_research.jpg" alt="User Research & Usability Audits" className="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" />
-                </div>
-              </div>
-            </div>
-          </FadeIn>
-
-          <FadeIn direction="up">
-            <div className="group relative p-[1px] rounded-[10px] bg-[var(--card)] border border-[var(--border)] overflow-hidden">
-              <div className="bg-[var(--card)] rounded-[10px] p-8 md:p-12 h-full relative z-10 flex flex-col md:flex-row items-center gap-10 md:gap-20">
-                <div className="flex-1">
-                  <div className="text-[14px] font-medium text-white/40 mb-4">05</div>
-                  <h3 className="font-['Geist'] text-[32px] md:text-[40px] font-medium text-white mb-6">Developer Handoff & Accessibility</h3>
-                  <p className="text-[18px] text-white/50 leading-[1.7] mb-10 font-light">
-                    Pretty designs that engineers can't build are worthless. I deliver pixel-perfect Figma specs with documented tokens, interaction notes, and WCAG accessibility guidelines baked in, so your dev team builds exactly what was designed, first time.
-                  </p>
-                  <div className="flex flex-wrap items-center gap-4">
-                    <Link to="/services/developer-handoff" className="inline-flex items-center gap-3 px-6 py-3 rounded-lg border border-white/20 text-white font-medium text-[14px] hover:bg-white hover:text-black transition-all">
-                      Explore process
-                    </Link>
-                    <Link to="/contact" className="inline-flex items-center gap-2 text-[14px] text-white/50 hover:text-white transition-colors">
-                      Discuss handoff &rarr;
-                    </Link>
-                  </div>
-                </div>
-                <div className="w-full md:w-[400px] aspect-square rounded-2xl overflow-hidden relative border border-white/10">
-                   <img src="/service_dev_handoff.jpg" alt="Developer Handoff & Accessibility" className="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" />
-                </div>
-              </div>
-            </div>
-          </FadeIn>
-
-        </div>
-      </section>
-
+        </section>
+      </div>
     </div>
   );
 }

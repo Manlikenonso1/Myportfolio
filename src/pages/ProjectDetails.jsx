@@ -39,7 +39,7 @@ export default function ProjectDetails() {
   const projectsData = {
     'appsatile': {
       id: 'appsatile',
-      glance: { problem: "Designers were building screens with no shared components, so every handoff meant back-and-forth.", did: "Design tokens, a component library named to match the React props, and WCAG AA checks on every colour pair.", outcome: "One shared system used by three squads, with 1,100+ tokens and every colour pair passing WCAG AA. The founder said it made the whole app easier to use." },
+      glance: { problem: "Designers were building screens with no shared components, so every handoff meant back-and-forth.", did: "Design tokens, a component library named to match the React props, and WCAG AA checks on every colour pair.", outcome: "One shared system used by three squads, with 1,100+ tokens and every colour pair passing WCAG AA. The product has since stopped; the founder said the system made the app easier to use." },
       title: "Appsatile",
       type: "Design System",
       category: "B2B SaaS · 70+ components",
@@ -47,7 +47,7 @@ export default function ProjectDetails() {
       heroImg: "/appsatile-thumbnail.webp",
       liveLink: null,
       sliceCount: 33,
-      overview: "Appsatile is a B2B workspace product. Designers were working on different parts of it at the same time, with nothing shared between them. I co-built the design system with two other designers. My parts were the icon library, exporting tokens in a format developers could use, and naming components.",
+      overview: "Appsatile was a B2B workspace product. While it was active, three product squads used the design system I co-built with two other designers. My parts were the icon library, exporting tokens in a format developers could use, and naming components. The product has since stopped.",
       problem: "Each part of the product had its own buttons, modals and input fields. Corner radii changed from page to page, handoffs took hours of back-and-forth in Slack, and one colour change meant editing dozens of unconnected files.",
       deliverables: ["Component Library", "Design Tokens Architecture", "Interactive Figma Specs", "WCAG 2.1 AA Compliance", "Documentation Guide"],
       metrics: [
@@ -844,11 +844,12 @@ export default function ProjectDetails() {
 
   const goTo = (cid) => document.getElementById(cid)?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 
-  // Only projects shown on the Projects page are offered as the next case study
-  const projectOrder = ['appsatile-workspace', 'talstrike', 'keel', 'lazyzone', 'huntly', 'appsatile', 'motion-system', 'nikos-farm'];
-  const currentIndex = projectOrder.indexOf(project.id);
-  const nextProjectKey = projectOrder[(currentIndex + 1) % projectOrder.length];
-  const nextProject = projectsData[nextProjectKey] || projectsData['lazyzone'];
+  // Keep project navigation in the same order as the portfolio index.
+  const currentIndex = allProjects.findIndex((item) => item.id === project.id);
+  const previousMeta = allProjects[(currentIndex - 1 + allProjects.length) % allProjects.length];
+  const nextMeta = allProjects[(currentIndex + 1) % allProjects.length];
+  const previousProject = projectsData[previousMeta.id] || projectsData['appsatile'];
+  const nextProject = projectsData[nextMeta.id] || projectsData['lazyzone'];
 
   return (
     <div ref={rootRef} style={{ '--acc': 'var(--t-accent)', '--acc-text': 'var(--t-accent)' }} className="w-full relative bg-[var(--t-bg)] min-h-screen transition-colors duration-300">
@@ -863,29 +864,55 @@ export default function ProjectDetails() {
             <span className="text-[var(--t-faint)]">/</span>
             <span className="text-[var(--t-faint)]">{project.title} · {project.type}</span>
           </div>
-          <h1 className="font-['Bricolage_Grotesque'] font-medium text-[clamp(30px,4.2vw,60px)] text-[var(--t-fg)] tracking-[-0.035em] leading-[1.06] max-w-[1000px] mb-8">
-            {project.title}.{' '}
-            <span className="text-[var(--t-faint)]">{meta.line || meta.hook}</span>
+          <h1 className="font-['Bricolage_Grotesque'] font-semibold text-[clamp(42px,6.2vw,76px)] text-[var(--t-fg)] tracking-[-0.05em] leading-[0.98] max-w-[1000px] mb-5">
+            {project.title}
           </h1>
-          <div className="flex flex-wrap items-center gap-3 mb-10">
-            {project.concept && (
-              <span className="inline-flex items-center px-4 py-1.5 rounded-[6px] border border-[var(--acc)] text-[var(--acc-text)] font-medium text-[13.5px]">Self-initiated concept</span>
+          <p className="text-[19px] md:text-[24px] text-[var(--t-muted)] leading-[1.45] tracking-[-0.02em] max-w-[820px] m-0 mb-7">
+            {meta.line || meta.hook}
+          </p>
+          <div className="flex flex-wrap items-center gap-2.5 mb-9">
+            {meta.status && (
+              <span className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border font-medium text-[13px] ${meta.status === 'Concept' ? 'border-amber-500/30 text-[var(--t-fg)]' : meta.status === 'Product stopped' ? 'border-[var(--t-border)] text-[var(--t-muted)]' : 'border-emerald-600/25 text-[var(--t-fg)]'}`}>
+                <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${meta.status === 'Concept' ? 'bg-amber-500' : meta.status === 'Product stopped' ? 'bg-zinc-400' : 'bg-emerald-500'}`} />
+                {meta.status === 'Concept' ? 'Concept · self-initiated' : meta.status}
+              </span>
+            )}
+            {meta.year && <span className="text-[13px] text-[var(--t-faint)]">{meta.year}</span>}
+            {project.concept && !meta.status && (
+              <span className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-amber-500/30 text-[var(--t-fg)] font-medium text-[13px]">Self-initiated concept</span>
             )}
             {project.liveLink && (
-              <a href={project.liveLink} target="_blank" rel="noopener noreferrer" data-cursor="Open live site" className="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-[6px] bg-[var(--t-fg)] text-[var(--t-bg)] font-medium text-[14px] hover:bg-[var(--t-accent)] transition-all active:scale-[0.97]">
+              <a href={project.liveLink} target="_blank" rel="noopener noreferrer" data-cursor="Open live site" className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--t-fg)] text-[var(--t-bg)] font-medium text-[13px] hover:opacity-85 transition-all active:scale-[0.97]">
                 <span className="w-2 h-2 rounded-full bg-[#10b981] motion-safe:animate-pulse"></span>
                 {project.liveLabel || 'Visit live site'}
                 <ExternalLink size={15} strokeWidth={2.2} />
               </a>
             )}
             {project.prototypeLink && (
-              <a href={project.prototypeLink} target="_blank" rel="noopener noreferrer" data-cursor="Open prototype" className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-[6px] bg-[var(--t-fg)] text-[var(--t-bg)] font-medium text-[14px] hover:bg-[var(--t-accent)] transition-all active:scale-[0.97]">
+              <a href={project.prototypeLink} target="_blank" rel="noopener noreferrer" data-cursor="Open prototype" className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--t-border)] text-[var(--t-fg)] font-medium text-[13px] hover:border-[var(--t-fg)] transition-all active:scale-[0.97]">
                 Try the prototype
                 <ExternalLink size={15} strokeWidth={2.2} />
               </a>
             )}
-            <span className="text-[13.5px] text-[var(--t-muted)]">{project.category}</span>
+            {project.category && <span className="text-[13px] text-[var(--t-faint)]">{project.category}</span>}
           </div>
+          <nav aria-label="Project navigation" className="mb-8 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 border-y border-[var(--t-border)] py-3">
+            <Link to={`/projects/${previousProject.id}`} className="group flex min-w-0 items-center gap-2 text-[var(--t-muted)] no-underline hover:text-[var(--t-fg)]">
+              <ArrowLeft size={16} className="shrink-0" aria-hidden="true" />
+              <span className="min-w-0">
+                <span className="block text-[11px] text-[var(--t-faint)]">Previous project</span>
+                <span className="block truncate text-[13px] font-medium">{previousProject.title}</span>
+              </span>
+            </Link>
+            <Link to="/projects" className="rounded-full border border-[var(--t-border)] px-3 py-2 text-[12px] font-medium text-[var(--t-muted)] no-underline transition-colors hover:border-[var(--t-fg)] hover:text-[var(--t-fg)]">All projects</Link>
+            <Link to={`/projects/${nextProject.id}`} className="group flex min-w-0 items-center justify-end gap-2 text-right text-[var(--t-muted)] no-underline hover:text-[var(--t-fg)]">
+              <span className="min-w-0">
+                <span className="block text-[11px] text-[var(--t-faint)]">Next project</span>
+                <span className="block truncate text-[13px] font-medium">{nextProject.title}</span>
+              </span>
+              <ArrowRight size={16} className="shrink-0" aria-hidden="true" />
+            </Link>
+          </nav>
           {project.liveNote && <p className="text-[14.5px] leading-[1.55] text-[var(--t-muted)] max-w-[560px] m-0 -mt-5 mb-10">{project.liveNote}</p>}
           {project.heroVideo ? (
             <MotionClip

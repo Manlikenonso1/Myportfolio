@@ -4,6 +4,7 @@ import { AnimatePresence } from 'framer-motion';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import ScrollToTop from './components/layout/ScrollToTop';
+import ScrollToTopBtn from './components/ui/ScrollToTopBtn';
 import PageTransition from './components/ui/PageTransition';
 import { TokenProvider } from './tokens/TokenProvider';
 
@@ -57,6 +58,7 @@ function App() {
       <main>
         <AppRoutes />
       </main>
+      <ScrollToTopBtn />
       <Footer />
     </Router>
     </TokenProvider>

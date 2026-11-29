@@ -2,14 +2,14 @@
 export const allProjects = [
   {
     id: 'appsatile',
-    shot: '/shots/appsatile.webp', kind: 'Design system', year: '2023–26', status: 'Shipped', line: 'A design system of 70+ components used by three product squads. Handoff to engineers got about 50% faster.',
+    shot: '/shots/appsatile.webp', kind: 'Design system', year: '2023–26', status: 'Product stopped', line: 'A design system used by three product squads before the product stopped. Developer handoffs became about 50% faster.',
     outcomes: ['70+ components', 'Handoffs about 50% faster'],
     hook: 'The design system I co-built at Appsatile with two other designers. It has more than 70 components.',
     accent: '#3B82F6',
     featured: true,
     title: 'Appsatile',
     categoryLabel: 'Design System',
-    description: 'Co-built multi-product SaaS design system: 70+ components, 1,100+ tokens, 868 icons, 4 density modes. Cut developer handoff by about 50%.',
+    description: 'Co-built multi-product SaaS design system used by three squads: 70+ components, 1,100+ tokens, 868 icons and 4 density modes. The product has since stopped.',
     categories: ['all', 'saas', 'design-systems'],
     tags: ['Figma Tokens', 'WCAG 2.1 AA', 'React Handoff'],
     image: '/appsatile-thumbnail.webp'
