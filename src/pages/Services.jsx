@@ -7,40 +7,42 @@ const services = [
   {
     title: 'Product strategy & interface design',
     description: 'Map complex workflows and shape clear screens, states and navigation around what people need to do.',
-    image: '/service_ui_ux.png',
-    alt: 'Product interface design examples',
+    image: '/lazyzone-6.webp',
+    alt: 'LazyZone image and video creation workspace interface',
     link: '/services/ux-strategy',
     linkLabel: 'How I approach product design',
   },
   {
     title: 'Design systems',
     description: 'Build tokens, components and guidance that help design and engineering teams work from the same source.',
-    image: '/service_design_system.png',
-    alt: 'Design system components and foundations',
+    image: '/appsatile-6.webp',
+    alt: 'Appsatile design system colour foundations and semantic brand tokens',
     link: '/services/design-systems',
     linkLabel: 'How I build design systems',
   },
   {
     title: 'Prototyping & motion',
     description: 'Make important journeys tangible with realistic interactions, transitions and useful loading, empty and error states.',
-    image: '/service_interactive_motion.png',
-    alt: 'Interactive prototype and motion design examples',
+    image: '/talstrike-shipped.webp',
+    alt: 'Talstrike mobile product screens for onboarding, discovery and social features',
+    video: '/talstrike-service-motion.mp4',
+    poster: '/talstrike-motion-strike-poster.webp',
     link: '/services/interactive-motion',
     linkLabel: 'How I prototype interactions',
   },
   {
     title: 'Research & usability audits',
     description: 'Find friction through interviews, heuristic reviews and accessibility checks, then turn findings into a clear priority list.',
-    image: '/service_user_research.jpg',
-    alt: 'User research and usability review',
+    image: '/keel-10.webp',
+    alt: 'Keel usability research plan with interviews, a fake-request test and an IT admin review',
     link: '/services/user-research',
     linkLabel: 'How I investigate user needs',
   },
   {
     title: 'Developer handoff & accessibility',
     description: 'Document responsive behavior, component states and accessible interactions in terms a product team can build.',
-    image: '/service_dev_handoff.jpg',
-    alt: 'Design handoff and accessibility specifications',
+    image: '/appsatile-28.webp',
+    alt: 'Appsatile design system accessibility requirements for keyboard focus and contrast',
     link: '/services/developer-handoff',
     linkLabel: 'How I prepare designs for build',
   },
@@ -85,7 +87,22 @@ export default function Services() {
                   <Link to={service.link} className={textLink}>{service.linkLabel} <ArrowUpRight size={15} /></Link>
                 </div>
                 <div className={`overflow-hidden rounded-[18px] bg-[var(--t-surface)] ring-1 ring-inset ring-[var(--t-border)] ${i % 2 ? 'md:order-1' : ''}`}>
-                  <img src={service.image} alt={service.alt} loading="lazy" decoding="async" className="block aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-[1.02]" />
+                  {service.video ? (
+                    <video
+                      src={service.video}
+                      poster={service.poster}
+                      aria-label="Talstrike interactive prototype showing the home feed and player highlight interaction"
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      controls
+                      preload="metadata"
+                      className="block aspect-[16/10] w-full bg-[var(--t-surface)] object-contain"
+                    />
+                  ) : (
+                    <img src={service.image} alt={service.alt} loading="lazy" decoding="async" className="block aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-[1.02]" />
+                  )}
                 </div>
               </article>
             </FadeIn>

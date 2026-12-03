@@ -7,7 +7,7 @@ const serviceData = {
     title: "Product Strategy & Interface Design",
     headline: "Designing clean, intuitive digital products people actually enjoy using.",
     eyebrow: "Product Strategy & UX Design",
-    image: "/service_ui_ux.png",
+    image: "/lazyzone-6.webp",
     overview: "Good design is about more than making things look pretty. If people get confused or struggle to complete simple tasks, the product fails. I design clear, straightforward interfaces that guide users smoothly toward what they came to do.",
     description: "I look at the whole picture, from the first screen someone lands on to the moment they finish what they set out to do. Along the way, I identify where people hesitate or drop off and simplify each step until the experience feels effortless.",
     phases: [
@@ -37,7 +37,7 @@ const serviceData = {
     title: "Design Systems & Brand Standards",
     headline: "Consistent visual systems that help teams design and build faster.",
     eyebrow: "Design Systems & Component Libraries",
-    image: "/service_design_system.png",
+    image: "/appsatile-6.webp",
     overview: "As products grow, keeping screens consistent and code clean gets harder. I build structured, reusable design systems in Figma and code so your team can roll out new features without reinventing the wheel each time.",
     description: "Every button, form field, and colour token is organised with clear rules and auto-layout. Designers and developers stay on the same page, handoffs become painless, and your product stays visually cohesive.",
     phases: [
@@ -67,7 +67,9 @@ const serviceData = {
     title: "Interactive Prototyping & Motion",
     headline: "Polished animations and prototypes that make products feel responsive and alive.",
     eyebrow: "Prototyping & Motion Design",
-    image: "/service_interactive_motion.png",
+    image: "/talstrike-shipped.webp",
+    video: "/talstrike-service-motion.mp4",
+    poster: "/talstrike-motion-strike-poster.webp",
     overview: "The difference between a good product and a great one often comes down to how it feels to touch and click. I design smooth micro-interactions, transitions, and realistic prototypes that give software character.",
     description: "From hover states and button taps to page transitions, subtle motion provides immediate feedback and guides user attention naturally, making the whole interface feel effortless.",
     phases: [
@@ -97,7 +99,7 @@ const serviceData = {
     title: "User Research & Usability Audits",
     headline: "Uncovering real user behavior and diagnosing friction to drive confident decisions.",
     eyebrow: "User Research & Usability Audits",
-    image: "/service_user_research.jpg",
+    image: "/keel-10.webp",
     overview: "Building features based on guesswork leads to expensive rework and low user retention. I analyze how real people navigate your product, identifying where they hesitate, stumble, or abandon critical flows.",
     description: "Through targeted user interviews, behavioral analytics, and heuristic audits, I replace assumptions with objective insights—giving your team a prioritized action plan to boost conversions and task completion rates.",
     phases: [
@@ -127,7 +129,7 @@ const serviceData = {
     title: "Developer Handoff & Accessibility",
     headline: "Production-ready design specs and accessible standards engineers love to build.",
     eyebrow: "Engineering Alignment & Accessibility",
-    image: "/service_dev_handoff.jpg",
+    image: "/appsatile-28.webp",
     overview: "A great design is only as good as what actually ships to users. I bridge the gap between design and engineering by delivering meticulous Figma specs, design token architectures, and strict accessibility standards.",
     description: "I ensure engineers never have to guess spacing, responsive behaviors, or edge cases. With WCAG compliance built into typography, colour contrast, and interactive focus states, your product ships cleanly, on time, and accessible to everyone.",
     phases: [
@@ -188,7 +190,22 @@ export default function ServiceDetails() {
                 <p className="mt-6 mb-0 max-w-[640px] text-[18px] md:text-[21px] leading-[1.55] text-[var(--t-muted)]">{activeService.headline}</p>
               </div>
               <div className="overflow-hidden rounded-[20px] bg-[var(--t-surface)] ring-1 ring-inset ring-[var(--t-border)]">
-                <img src={activeService.image} alt={`${activeService.title} example`} className="block aspect-[4/3] w-full object-cover" />
+                {activeService.video ? (
+                  <video
+                    src={activeService.video}
+                    poster={activeService.poster}
+                    aria-label="Talstrike interactive prototype showing the home feed and player highlight interaction"
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    controls
+                    preload="metadata"
+                    className="block aspect-[4/3] w-full bg-[var(--t-surface)] object-contain"
+                  />
+                ) : (
+                  <img src={activeService.image} alt={`${activeService.title} example`} className="block aspect-[4/3] w-full object-cover" />
+                )}
               </div>
             </div>
           </FadeIn>
