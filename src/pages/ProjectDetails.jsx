@@ -92,11 +92,8 @@ export default function ProjectDetails() {
       ],
       gallery: [
         { title: "The system at a glance", from: 1, to: 4, caption: "The foundations file every designer works from: tokens, components, icons and size modes in one place." },
-        { title: "Colour", from: 5, to: 10, caption: "Primitives hold the raw values. Semantic tokens name the job, and components only ever point at the semantic layer, so no screen uses a raw colour." },
-        { title: "Typography", from: 11, to: 12, caption: "One typeface and a small set of text styles, each with a token, so headings and body text match across the whole product." },
+        { title: "Colour foundations", from: 5, to: 8, caption: "Primitives hold the raw values. Semantic tokens name the job, and components use that semantic layer." },
         { title: "Icons", from: 13, to: 17, caption: "The part I built and maintained: 868 icons. Stroke weight adapts to icon size, so an icon keeps the same visual weight as the text beside it at any size." },
-        { title: "Spacing and size modes", from: 18, to: 23, caption: "A 4px spacing scale, and size modes where one switch changes a component's height, padding and text together." },
-        { title: "Radius, border and shadow", from: 24, to: 27, caption: "The quieter tokens that stop corner radii and elevation drifting from page to page." },
         { title: "Focus and accessibility", from: 28, to: 29, caption: "Focus rings are specified once, with minimum thickness and contrast, and checked in light and dark." },
         { title: "Grid and breakpoints", from: 30, to: 33, caption: "One grid behaviour for desktop, laptop, tablet and mobile." }
       ],
@@ -378,10 +375,9 @@ export default function ProjectDetails() {
         }
       ],
       gallery: [
-        { title: "A project, start to finish", from: 1, to: 1, caption: "The project workspace. Steps across the top, the script in the middle, AI drafting at the side and the timeline underneath." },
-        { title: "Home and projects", from: 2, to: 3, caption: "Home starts from what you want to make, with one card per tool. Projects lists every video you have started." },
-        { title: "The five tools", from: 4, to: 8, caption: "AI Scripting, Text to Speech, Image and Video, the Video editor and AI Clipping. Each one works alone and shares the same sidebar, top bar and layout." },
-        { title: "The design system", from: 9, to: 12, caption: "Colour and type tokens in dark and light, then the components with their states, properties and usage notes." }
+        { title: "The project workspace", from: 1, to: 1, caption: "A video moves through numbered steps, with the script, AI drafting and timeline visible together." },
+        { title: "The five tools", from: 4, to: 8, caption: "Scripting, voice, image and video, editing and clipping work alone or as part of a project." },
+        { title: "A system for every tool", from: 9, to: 12, caption: "Shared colour and type tokens, plus components with their states and usage notes." }
       ],
       reviews: [
         { name: "Stangly Sunday", role: "Founder, LazyZoneLabs", avatar: "/lazyzonelab-logo.png", text: "Finding a designer who genuinely understands product strategy and real user needs is rare. Chinonso combines great aesthetics with practical thinking. Highly recommended." }
@@ -492,10 +488,8 @@ export default function ProjectDetails() {
       gallery: [
         { title: "The concept in one screen", from: 1, to: 1, caption: "A security app for work accounts, written in plain words." },
         { title: "Research and audit", from: 2, to: 3, caption: "What UK data and guidance say, and the 13 issues I found auditing my own Microsoft 365 account." },
-        { title: "Structure and flows", from: 4, to: 4, caption: "Five places become one app with four tabs, and the flows for setup, sign-in, reporting and recovery." },
-        { title: "Wireframes and three directions", from: 5, to: 6, caption: "Ten screens in greyscale to settle the words, then three ways Keel could look." },
         { title: "The design system", from: 7, to: 7, caption: "Colour, type, components and icons, in light and dark." },
-        { title: "Setup and final screens", from: 8, to: 9, caption: "A three-minute setup with no help desk, and the ten final screens." },
+        { title: "Setup and final screens", from: 8, to: 9, caption: "A three-minute setup with no help desk, and the final screens for the core flows." },
         { title: "What comes next", from: 10, to: 10, caption: "The personas are assumptions, so the next step is testing with the people it is for." }
       ],
       reviews: []
@@ -572,18 +566,15 @@ export default function ProjectDetails() {
           title: "The prototype in motion",
           caption: "Motion that explains, never decorates. These are recordings of the Figma prototype. Content arrives in reading order, a Strike pops once, a confirmation leaves on its own, and a clip shows how far it has played. Every timing comes from the motion tokens.",
           clips: [
-            { src: "/talstrike-motion-welcome.mp4", poster: "/talstrike-motion-welcome-poster.webp", label: "Welcome · arrives in reading order" },
             { src: "/talstrike-motion-first-home.mp4", poster: "/talstrike-motion-first-home-poster.webp", label: "First Home · next steps, one by one" },
             { src: "/talstrike-motion-strike.mp4", poster: "/talstrike-motion-strike-poster.webp", label: "Strike · one pop, no confetti" },
-            { src: "/talstrike-motion-toast.mp4", poster: "/talstrike-motion-toast-poster.webp", label: "Confirmation · in, then out on its own" },
             { src: "/talstrike-motion-clip.mp4", poster: "/talstrike-motion-clip-poster.webp", label: "Highlight · progress you can read" }
           ]
         },
-        { title: "One app, four people", from: 1, to: 1, caption: "The role chosen at sign-up decides what Home and Discover show, and what each person is allowed to do. Sport changes the vocabulary. It never changes the layout." },
-        { title: "From a brief to a safe first contact", from: 2, to: 2, caption: "Describe who you need, preview without leaving the list, read the sports CV, request contact. For an under-18, the request goes to the guardian." },
-        { title: "Trust and safety", from: 3, to: 3, caption: "Guided ID checks, three trust levels shown on every profile, guardian consent, and privacy controls in plain words." },
-        { title: "The design system", from: 4, to: 5, caption: "Built before the screens: 156 variables in five collections, sixteen component sets, and light and dark from the same tokens. Every variable carries its web, iOS and Android name." },
-        { title: "Web is a workspace", from: 6, to: 7, caption: "Athletes and fans live on their phones. Scouts and coaches sort at a desk. My first web version was a bigger phone, so I cut it down to a workspace for those two roles: search, compare, shortlist and reply." },
+        { title: "One app, four people", from: 1, to: 1, caption: "Role-based Home and Discover adapt permissions and content while keeping one consistent layout." },
+        { title: "From a brief to first contact", from: 2, to: 3, caption: "Search, compare a sports CV and request contact; under-18 requests go to a guardian." },
+        { title: "The design system", from: 4, to: 5, caption: "156 variables across five collections and sixteen component sets, with light and dark themes and platform-ready names." },
+        { title: "Web is a workspace", from: 6, to: 7, caption: "A desktop workspace for scouts and coaches to search, compare, shortlist and reply." },
         {
           title: "What I'd test first",
           caption: "The redesign is a proposal, so I am not claiming results for it. Before any of it ships I would want to know three things: whether athletes join to be discovered or to socialise, whether a trust level beats a follower count when a scout picks a profile to open, and whether scouts really do this work at a desk.",
