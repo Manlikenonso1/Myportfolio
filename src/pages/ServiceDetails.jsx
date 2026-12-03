@@ -67,9 +67,9 @@ const serviceData = {
     title: "Interactive Prototyping & Motion",
     headline: "Polished animations and prototypes that make products feel responsive and alive.",
     eyebrow: "Prototyping & Motion Design",
-    image: "/talstrike-shipped.webp",
-    video: "/talstrike-service-motion.mp4",
-    poster: "/talstrike-motion-strike-poster.webp",
+    image: "/appsatile-16-poster.webp",
+    video: "/appsatile-16.mp4",
+    poster: "/appsatile-16-poster.webp",
     overview: "The difference between a good product and a great one often comes down to how it feels to touch and click. I design smooth micro-interactions, transitions, and realistic prototypes that give software character.",
     description: "From hover states and button taps to page transitions, subtle motion provides immediate feedback and guides user attention naturally, making the whole interface feel effortless.",
     phases: [
@@ -129,7 +129,7 @@ const serviceData = {
     title: "Developer Handoff & Accessibility",
     headline: "Production-ready design specs and accessible standards engineers love to build.",
     eyebrow: "Engineering Alignment & Accessibility",
-    image: "/appsatile-28.webp",
+    image: "/appsatile-29.webp",
     overview: "A great design is only as good as what actually ships to users. I bridge the gap between design and engineering by delivering meticulous Figma specs, design token architectures, and strict accessibility standards.",
     description: "I ensure engineers never have to guess spacing, responsive behaviors, or edge cases. With WCAG compliance built into typography, colour contrast, and interactive focus states, your product ships cleanly, on time, and accessible to everyone.",
     phases: [
@@ -194,17 +194,17 @@ export default function ServiceDetails() {
                   <video
                     src={activeService.video}
                     poster={activeService.poster}
-                    aria-label="Talstrike interactive prototype showing the home feed and player highlight interaction"
+                    aria-label="Appsatile design system prototype where icon stroke weight changes with text size"
                     autoPlay
                     muted
                     loop
                     playsInline
                     controls
                     preload="metadata"
-                    className="block aspect-[4/3] w-full bg-[var(--t-surface)] object-contain"
+                    className="block aspect-[16/10] w-full bg-[var(--t-surface)] object-cover"
                   />
                 ) : (
-                  <img src={activeService.image} alt={`${activeService.title} example`} className="block aspect-[4/3] w-full object-cover" />
+                  <img src={activeService.image} alt={`${activeService.title} example`} className="block aspect-[16/10] w-full object-cover" />
                 )}
               </div>
             </div>

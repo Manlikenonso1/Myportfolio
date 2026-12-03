@@ -23,10 +23,10 @@ const services = [
   {
     title: 'Prototyping & motion',
     description: 'Make important journeys tangible with realistic interactions, transitions and useful loading, empty and error states.',
-    image: '/talstrike-shipped.webp',
-    alt: 'Talstrike mobile product screens for onboarding, discovery and social features',
-    video: '/talstrike-service-motion.mp4',
-    poster: '/talstrike-motion-strike-poster.webp',
+    image: '/appsatile-16-poster.webp',
+    alt: 'Appsatile design system prototype where icon stroke weight changes with text size',
+    video: '/appsatile-16.mp4',
+    poster: '/appsatile-16-poster.webp',
     link: '/services/interactive-motion',
     linkLabel: 'How I prototype interactions',
   },
@@ -41,8 +41,8 @@ const services = [
   {
     title: 'Developer handoff & accessibility',
     description: 'Document responsive behavior, component states and accessible interactions in terms a product team can build.',
-    image: '/appsatile-28.webp',
-    alt: 'Appsatile design system accessibility requirements for keyboard focus and contrast',
+    image: '/appsatile-29.webp',
+    alt: 'Appsatile design system focus styles: default, inset and elevated focus rings in light and dark',
     link: '/services/developer-handoff',
     linkLabel: 'How I prepare designs for build',
   },
@@ -91,14 +91,14 @@ export default function Services() {
                     <video
                       src={service.video}
                       poster={service.poster}
-                      aria-label="Talstrike interactive prototype showing the home feed and player highlight interaction"
+                      aria-label={service.alt}
                       autoPlay
                       muted
                       loop
                       playsInline
                       controls
                       preload="metadata"
-                      className="block aspect-[16/10] w-full bg-[var(--t-surface)] object-contain"
+                      className="block aspect-[16/10] w-full bg-[var(--t-surface)] object-cover"
                     />
                   ) : (
                     <img src={service.image} alt={service.alt} loading="lazy" decoding="async" className="block aspect-[16/10] w-full object-cover transition-transform duration-700 hover:scale-[1.02]" />
