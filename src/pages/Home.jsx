@@ -58,7 +58,7 @@ export default function Home() {
           <div className="relative mt-12 md:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 border-t border-[var(--t-border)] pt-5 text-[14px] leading-[1.55]">
             <div className="sm:col-span-2 lg:col-span-1">
               <p className="m-0 text-[var(--t-faint)]">Currently</p>
-              <p className="m-0 mt-1 flex items-start gap-2 text-[var(--t-fg)]"><span aria-hidden="true" className="mt-[0.45em] h-2 w-2 shrink-0 rounded-full bg-[var(--t-accent)] ring-4 ring-[var(--t-accent)]/10" />Lead Product Designer at LazyZoneLabs</p>
+              <p className="m-0 mt-1 flex items-start gap-2 text-[var(--t-fg)]"><span aria-hidden="true" className="mt-[0.35em] flex h-3 w-3 shrink-0 items-center justify-center rounded-full bg-[var(--t-accent)]/15"><span className="h-2 w-2 rounded-full bg-[var(--t-accent)]" /></span>Lead Product Designer at LazyZoneLabs</p>
             </div>
             <div>
               <p className="m-0 text-[var(--t-faint)]">Availability</p>
