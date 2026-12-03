@@ -872,24 +872,22 @@ export default function ProjectDetails() {
           </p>
           <div className="flex flex-wrap items-center gap-2.5 mb-9">
             {meta.status && (
-              <span className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border font-medium text-[13px] ${meta.status === 'Concept' ? 'border-amber-500/30 text-[var(--t-fg)]' : meta.status === 'Product stopped' ? 'border-[var(--t-border)] text-[var(--t-muted)]' : 'border-emerald-600/25 text-[var(--t-fg)]'}`}>
-                <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${meta.status === 'Concept' ? 'bg-amber-500' : meta.status === 'Product stopped' ? 'bg-zinc-400' : 'bg-emerald-500'}`} />
-                {meta.status === 'Concept' ? 'Concept · self-initiated' : meta.status}
+              <span className={`border-l-2 pl-2.5 font-medium text-[13px] ${meta.status === 'Concept' ? 'border-amber-500 text-[var(--t-fg)]' : meta.status === 'Product stopped' ? 'border-[var(--t-faint)] text-[var(--t-muted)]' : 'border-emerald-600 text-[var(--t-fg)]'}`}>
+                {meta.status === 'Concept' ? 'Self-initiated concept' : meta.status}
               </span>
             )}
             {meta.year && <span className="text-[13px] text-[var(--t-faint)]">{meta.year}</span>}
             {project.concept && !meta.status && (
-              <span className="inline-flex items-center px-3.5 py-1.5 rounded-full border border-amber-500/30 text-[var(--t-fg)] font-medium text-[13px]">Self-initiated concept</span>
+              <span className="border-l-2 border-amber-500 pl-2.5 text-[var(--t-fg)] font-medium text-[13px]">Self-initiated concept</span>
             )}
             {project.liveLink && (
-              <a href={project.liveLink} target="_blank" rel="noopener noreferrer" data-cursor="Open live site" className="group inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--t-fg)] text-[var(--t-bg)] font-medium text-[13px] hover:opacity-85 transition-all active:scale-[0.97]">
-                <span className="w-2 h-2 rounded-full bg-[#10b981] motion-safe:animate-pulse"></span>
+              <a href={project.liveLink} target="_blank" rel="noopener noreferrer" data-cursor="Open live site" className="group inline-flex items-center gap-2 px-0 py-1 text-[var(--t-fg)] underline underline-offset-4 decoration-[var(--t-border)] font-medium text-[13px] hover:decoration-[var(--t-fg)] transition-all">
                 {project.liveLabel || 'Visit live site'}
                 <ExternalLink size={15} strokeWidth={2.2} />
               </a>
             )}
             {project.prototypeLink && (
-              <a href={project.prototypeLink} target="_blank" rel="noopener noreferrer" data-cursor="Open prototype" className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--t-border)] text-[var(--t-fg)] font-medium text-[13px] hover:border-[var(--t-fg)] transition-all active:scale-[0.97]">
+              <a href={project.prototypeLink} target="_blank" rel="noopener noreferrer" data-cursor="Open prototype" className="inline-flex items-center gap-2 px-0 py-1 text-[var(--t-fg)] underline underline-offset-4 decoration-[var(--t-border)] font-medium text-[13px] hover:decoration-[var(--t-fg)] transition-all">
                 Try the prototype
                 <ExternalLink size={15} strokeWidth={2.2} />
               </a>

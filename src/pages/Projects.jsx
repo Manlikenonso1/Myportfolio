@@ -26,7 +26,7 @@ export default function Projects() {
 
       <div className="max-w-[1320px] mx-auto px-5 md:px-10">
         <section className="pt-32 md:pt-44 pb-10 md:pb-14">
-          <p className="m-0 mb-4 text-[13px] font-medium uppercase tracking-[0.12em] text-[var(--t-faint)]">Selected work · 2020–2026</p>
+          <p className="m-0 mb-4 text-[14px] text-[var(--t-faint)]">Selected projects from 2020 to 2026</p>
           <h1 className="m-0 font-['Bricolage_Grotesque'] font-semibold text-[clamp(38px,6vw,76px)] leading-[1] tracking-[-0.05em] text-[var(--t-fg)] max-w-[900px]">
             Products, systems and the decisions behind them.
           </h1>
@@ -59,7 +59,7 @@ export default function Projects() {
               <span className="tabular-nums">{String(featured.length).padStart(2, '0')}</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-14">
-              {featured.map((p, i) => <WorkBlock key={p.id} project={p} index={i + 1} eager={i < 2} />)}
+              {featured.map((p, i) => <WorkBlock key={p.id} project={p} eager={i < 2} />)}
             </div>
           </section>
         )}
