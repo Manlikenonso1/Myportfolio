@@ -27,10 +27,10 @@ export default function ScrollToTopBtn() {
           onClick={scrollUp}
           aria-label="Back to top"
           title="Back to top"
-          className="fixed bottom-5 right-5 z-[300] inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[var(--t-border)] bg-[var(--t-fg)] px-4 text-[13px] font-medium text-[var(--t-bg)] shadow-lg transition-all hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--t-accent)]"
+          className="fixed bottom-5 right-5 z-[300] inline-flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-full border border-[var(--t-border)] bg-[var(--t-fg)] px-3 sm:px-4 text-[13px] font-medium text-[var(--t-bg)] shadow-lg transition-all hover:-translate-y-0.5 hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--t-accent)]"
         >
           <ArrowUp size={16} strokeWidth={2.2} />
-          <span>Back to top</span>
+          <span className="hidden sm:inline">Back to top</span>
         </motion.button>
       )}
     </AnimatePresence>

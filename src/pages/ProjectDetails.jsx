@@ -1081,7 +1081,7 @@ export default function ProjectDetails() {
                   <p className="text-[16px] text-[var(--t-muted)] leading-[1.65] max-w-[640px] m-0">{sec.caption}</p>
                 </div>
                 {sec.clips ? (sec.clips.length > 0 && (
-                  <div className={`grid gap-4 md:gap-6 ${sec.clipLayout === 'single' ? 'grid-cols-1' : sec.clipLayout === 'wide' ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-2 md:grid-cols-3'}`}>
+                  <div className={`grid gap-4 md:gap-6 ${sec.clipLayout === 'single' ? 'grid-cols-1' : sec.clipLayout === 'wide' ? 'grid-cols-1 md:grid-cols-2' : 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3'}`}>
                     {sec.clips.map((c) => (
                       <figure key={c.src} className="m-0">
                         <MotionClip src={c.src} poster={c.poster} label={c.label}
