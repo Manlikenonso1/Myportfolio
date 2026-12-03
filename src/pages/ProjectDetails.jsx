@@ -39,15 +39,15 @@ export default function ProjectDetails() {
   const projectsData = {
     'appsatile': {
       id: 'appsatile',
-      glance: { problem: "Designers were building screens with no shared components, so every handoff meant back-and-forth.", did: "Design tokens, a component library named to match the React props, and WCAG AA checks on every colour pair.", outcome: "One shared system used by three squads, with 1,100+ tokens and every colour pair passing WCAG AA. The product has since stopped; the founder said the system made the app easier to use." },
+      glance: { problem: "Designers were building screens with no shared components, so every handoff meant back-and-forth.", did: "Design tokens, a component library named to match the React props, and WCAG AA checks on every colour pair.", outcome: "The founder said the shared system made the app easier to use. The product has since stopped." },
       title: "Appsatile",
       type: "Design System",
       category: "B2B SaaS · 70+ components",
-      role: "Product Designer. Co-built the system with two other designers; owned the icon library, the token export to code and component naming.",
+      role: "Product Designer; co-built the system with two other designers.",
       heroImg: "/appsatile-thumbnail.webp",
       liveLink: null,
       sliceCount: 33,
-      overview: "Appsatile was a B2B workspace product. While it was active, three product squads used the design system I co-built with two other designers. My parts were the icon library, exporting tokens in a format developers could use, and naming components. The product has since stopped.",
+      overview: "Appsatile was a B2B workspace with three product squads. They needed a shared library that could work consistently in design files and code.",
       problem: "Each part of the product had its own buttons, modals and input fields. Corner radii changed from page to page, handoffs took hours of back-and-forth in Slack, and one colour change meant editing dozens of unconnected files.",
       deliverables: ["Component Library", "Design Tokens Architecture", "Interactive Figma Specs", "WCAG 2.1 AA Compliance", "Documentation Guide"],
       metrics: [
@@ -338,7 +338,7 @@ export default function ProjectDetails() {
       liveLink: "https://www.lazyzonelabs.com/",
       liveNote: "Every screen on this page comes from the live product. Scripting, text to speech, image and video generation, the video editor and clipping are all live, and Video Enhancement is coming next.",
       sliceCount: 12,
-      overview: "LazyZoneLabs is an AI studio for YouTube creators. It writes scripts, makes voiceovers, generates images and video, and cuts long videos into clips. I led the design from first concept to launch as the only designer, and developers build it. My work covers the research, the flows, the wireframes, every screen, the design system and the developer handoff.",
+      overview: "LazyZoneLabs is an AI studio for YouTube creators, bringing scripting, voice, image and video generation, editing and clipping into one workspace.",
       problem: "A creator making one video usually moves between a script tool, a voice tool, an image tool and an editor, and copies the work across by hand each time. AI tools also charge per action, and it is easy to spend credits without meaning to. I wanted one place where a video moves from step to step by itself, and where it is always clear what is free and what uses credits.",
       deliverables: ["User Research & Journey Map", "Sitemap & User Flows", "Wireframes", "Project Workspace & Five Tool Screens", "Token Design System · Dark & Light", "Component Library with Every State", "Developer Handoff & Accessibility Specs"],
       decisions: [
@@ -441,7 +441,7 @@ export default function ProjectDetails() {
     },
     'keel': {
       id: 'keel',
-      glance: { problem: "Staying safe means five places: an authenticator, a web portal, a report button, a help page and a phone line. None of them say what happened next.", did: "Research, an audit of my own Microsoft 365 account (13 issues), flows, wireframes, three visual directions, a design system and 17 screens.", outcome: "Concept, not shipped. One app with four tabs, a three-minute setup and a clickable prototype." },
+      glance: { problem: "Staying safe means five places: an authenticator, a web portal, a report button, a help page and a phone line. None of them say what happened next.", did: "Research, an audit of my own Microsoft 365 account (13 issues), flows, wireframes, three visual directions, a design system and 17 screens.", outcome: "Concept, not shipped: four flows and 17 screens in a clickable prototype. Setup takes about three minutes." },
       title: "Keel",
       concept: true,
       type: "Product Design",
@@ -452,7 +452,7 @@ export default function ProjectDetails() {
       phoneProcess: true,
       liveLink: null,
       sliceCount: 10,
-      overview: "Keel is a concept app that keeps a work account safe. I researched how work accounts get broken into, audited my own Microsoft 365 university account, then designed one app that explains sign-ins in plain words, gives every phishing report an answer, and gets people back in without calling the help desk.",
+      overview: "Keel is a concept for work account safety: sign-in checks, phishing reports and account recovery brought into one app.",
       problem: "85% of UK businesses that had a breach or attack last year were hit by phishing (Cyber Security Breaches Survey 2025). Yet the tools people use to stay safe are written for IT: sign-in prompts show only an app and a country, activity pages list IP addresses, and reporting an email ends in silence. My audit logged 13 issues, 4 of them serious, from 3 root causes.",
       deliverables: ["Research · UK Data & NCSC Guidance", "Heuristic & WCAG 2.2 Audit · 13 Issues", "Proto-personas & How Might We", "Structure & 4 Flows", "Wireframes · 10 Screens", "3 Visual Directions", "Design System · Light & Dark", "17 Screens · iOS", "Clickable Prototype"],
       decisions: [
@@ -504,18 +504,18 @@ export default function ProjectDetails() {
       id: 'talstrike',
       glance: {
         problem: "Athletes had no single place to be found by scouts. Talstrike needed a product for four kinds of people, on iOS, Android and web.",
-        did: "Designed the product from 0 to 1 for iOS, Android and web: research, flows, navigation for four account types, athlete search and the design system. Two years later I redesigned it on my own: 78 mobile and 13 web screens with a prototype.",
-        outcome: "Launched on iOS, Android and web. Sign-ups grew 85% after the V2 launch. The redesign further down is a proposal and has not shipped."
+        did: "Owned role-based navigation, athlete search and the shared design system through launch on iOS, Android and web.",
+        outcome: "The original app shipped. The later redesign is an independent proposal; it has not shipped and has no measured results."
       },
       title: "Talstrike",
       type: "Product Design",
       category: "Sports Scouting App · Shipped 0 to 1, then redesigned",
-      role: "Product Designer (Contract)",
+      role: "Product Designer (Contract); guided four designers.",
       heroImg: "/shots/talstrike.webp",
       phoneProcess: true,
       liveLink: null,
-      overview: "I worked on Talstrike as Product Designer (Contract) from July to December 2024 and guided four designers. The shipped mobile app comes first on this page. After it comes a redesign I did on my own two years later, asking what I would do differently today. The app has kept changing since my contract ended, so I do not claim results for the redesign.",
-      problem: "I designed Talstrike from 0 to 1 and took it from an early prototype to launch on iOS, Android and web. The priorities I set for V2, from user research and business goals, led to an 85% increase in sign-ups after launch.",
+      overview: "I worked on the launched product from July to December 2024. The redesign shown below is an independent proposal from two years later; it has not shipped, and I have no results to report for it.",
+      problem: "Talstrike set out to connect athletes with scouts in one product, while serving athletes, scouts, coaches and fans across iOS, Android and web.",
       deliverables: ["Audit · 13 Screens, 47 Observations", "Proto-personas & Assumptions", "Structure & 6 Flows", "18 Wireframes", "Design System · 156 Variables, Light & Dark", "78 Mobile Screens", "13 Web Screens", "Clickable Prototype with Motion"],
       metricsLabel: "The shipped product · 2024",
       metrics: [
@@ -532,7 +532,7 @@ export default function ProjectDetails() {
       },
       processLabel: "The redesign · a proposal, not shipped",
       processTitle: "What I would do next",
-      processIntro: "Two years on, I opened the live app as a user and reviewed it as if it were someone else's work. I audited 13 screens and wrote down 47 observations, measured the colours against WCAG 2.2 AA (6 of 11 pairs fell short), and read how three recruiting apps earn trust. I had no analytics and no access to users, so the personas are proto-personas and every assumption is written down with the way I would test it. The result is 78 mobile and 13 web screens, a design system of 156 variables in light and dark, and a prototype with motion.",
+      processIntro: "Two years later, I audited 13 live screens, logged 47 observations and checked 11 colour pairs against WCAG 2.2 AA; six failed. With no product analytics or user access, I marked assumptions explicitly and treated personas as hypotheses. The redesign covers 78 mobile and 13 web screens, 156 light and dark variables, and an interactive prototype. These are design outputs, not launch results.",
       decisions: [
         {
           pillar: "01. Discovery comes first",
@@ -1017,11 +1017,10 @@ export default function ProjectDetails() {
                   <p className="text-[17px] md:text-[18px] text-[var(--t-muted)] leading-[1.7] m-0 mt-6 max-w-[720px]">{project.processIntro}</p>
                 )}
               </FadeIn>
-              {project.process.map((step, idx) => (
-                <FadeIn key={idx} className="flex flex-col gap-8">
-                  <div className="grid grid-cols-1 md:grid-cols-[auto_1fr] gap-4 md:gap-10 items-start">
-                    <div aria-hidden="true" className="text-[15px] tabular-nums text-[var(--t-faint)] md:pt-2 md:w-[72px]">0{idx + 1}</div>
-                    <div className="md:pt-2">
+              {project.process.map((step) => (
+                <FadeIn key={step.title} className="flex flex-col gap-8">
+                  <div className="grid grid-cols-1 gap-4 items-start">
+                    <div>
                       <h3 className="font-['Geist'] text-[26px] md:text-[34px] font-normal text-[var(--t-fg)] tracking-[-0.02em] leading-[1.1] m-0 mb-4">{step.title}</h3>
                       <p className="text-[17px] text-[var(--t-muted)] leading-[1.7] max-w-[680px] m-0">{step.text}</p>
                     </div>
@@ -1084,12 +1083,10 @@ export default function ProjectDetails() {
 
         {project.gallery ? (
           <div className="flex flex-col gap-20 mb-32">
-            {project.gallery.map((sec, sIdx) => (
+            {project.gallery.map((sec) => (
               <FadeIn key={sec.title} direction="up">
                 <div className="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-3 md:gap-10 items-start mb-6">
-                  <h3 className="font-['Geist'] text-[24px] md:text-[28px] font-normal text-[var(--t-fg)] m-0">
-                    <span className="text-[var(--t-faint)] mr-2 text-[18px]">0{sIdx + 1}</span>{sec.title}
-                  </h3>
+                  <h3 className="font-['Geist'] text-[24px] md:text-[28px] font-normal text-[var(--t-fg)] m-0">{sec.title}</h3>
                   <p className="text-[16px] text-[var(--t-muted)] leading-[1.65] max-w-[640px] m-0">{sec.caption}</p>
                 </div>
                 {sec.clips ? (sec.clips.length > 0 && (
