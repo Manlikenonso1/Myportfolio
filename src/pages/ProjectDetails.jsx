@@ -885,19 +885,19 @@ export default function ProjectDetails() {
             )}
             {project.category && <span className="text-[13px] text-[var(--t-faint)]">{project.category}</span>}
           </div>
-          <nav aria-label="Project navigation" className="mb-8 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 border-y border-[var(--t-border)] py-3">
+          <nav aria-label="Project navigation" className="mb-8 grid grid-cols-2 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-3 gap-y-3 border-y border-[var(--t-border)] py-3">
             <Link to={`/projects/${previousProject.id}`} className="group flex min-w-0 items-center gap-2 text-[var(--t-muted)] no-underline hover:text-[var(--t-fg)]">
               <ArrowLeft size={16} className="shrink-0" aria-hidden="true" />
-              <span className="min-w-0">
+              <span className="min-w-0 break-words">
                 <span className="block text-[11px] text-[var(--t-faint)]">Previous project</span>
-                <span className="block truncate text-[13px] font-medium">{previousProject.title}</span>
+                <span className="block text-[13px] font-medium">{previousProject.title}</span>
               </span>
             </Link>
-            <Link to="/projects" className="rounded-full border border-[var(--t-border)] px-3 py-2 text-[12px] font-medium text-[var(--t-muted)] no-underline transition-colors hover:border-[var(--t-fg)] hover:text-[var(--t-fg)]">All projects</Link>
+            <Link to="/projects" className="col-span-2 row-start-2 justify-self-center rounded-full border border-[var(--t-border)] px-3 py-2 text-[12px] font-medium text-[var(--t-muted)] no-underline transition-colors hover:border-[var(--t-fg)] hover:text-[var(--t-fg)] md:col-span-1 md:col-start-2 md:row-start-1">All projects</Link>
             <Link to={`/projects/${nextProject.id}`} className="group flex min-w-0 items-center justify-end gap-2 text-right text-[var(--t-muted)] no-underline hover:text-[var(--t-fg)]">
-              <span className="min-w-0">
+              <span className="min-w-0 break-words">
                 <span className="block text-[11px] text-[var(--t-faint)]">Next project</span>
-                <span className="block truncate text-[13px] font-medium">{nextProject.title}</span>
+                <span className="block text-[13px] font-medium">{nextProject.title}</span>
               </span>
               <ArrowRight size={16} className="shrink-0" aria-hidden="true" />
             </Link>
